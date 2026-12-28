@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JG50NZJBT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2JG50NZJBT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Mortgage Calculator: Monthly Payment and Total Interest | MAZA US Tools</title>
+  <meta name="description" content="Enter the home price, down payment, rate and term to see your monthly mortgage payment and the total interest over the life of the loan. Also shows the monthly cost with property tax and a year-by-year split of principal and interest.">
+  <meta name="keywords" content="mortgage calculator, mortgage interest calculator, monthly mortgage payment, total interest, 30 year fixed, down payment">
+
+  <!-- Hreflang -->
+  <link rel="canonical" href="https://mazaus.com/en/tools/mortgage">
+  <link rel="alternate" hreflang="ko" href="https://mazaus.com/tools/mortgage">
+  <link rel="alternate" hreflang="en" href="https://mazaus.com/en/tools/mortgage">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MAZA US Tools">
+  <meta property="og:title" content="Mortgage Calculator | MAZA US">
+  <meta property="og:description" content="See your monthly payment and total interest from price, down payment and rate">
+  <meta property="og:url" content="https://mazaus.com/en/tools/mortgage">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8780016535760164" crossorigin="anonymous"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Calculator",
+    "url": "https://mazaus.com/en/tools/mortgage",
+    "description": "Web tool that calculates the monthly payment and total interest of a US home loan",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <!-- Fonts & Lucide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/gnb.css">
+
+  <style>
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .card-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 36px; margin-bottom: 24px; }
+    .result-hero { background: linear-gradient(135deg, rgba(248,113,113,.10) 0%, rgba(59,130,246,.08) 100%); border: 1px solid rgba(248,113,113,.30); border-radius: var(--radius-lg); padding: 28px; text-align: center; margin-bottom: 16px; }
+    .res-label { font-size: 13px; font-weight: 700; color: #fca5a5; margin-bottom: 6px; }
+    .res-amount { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .bd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .bd-card { background: rgba(255,255,255,.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+    .bd-card .t { font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 4px; }
+    .bd-card .v { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    #mgChart { display: block; width: 100%; height: 230px; touch-action: pan-y; cursor: pointer; }
+    .mg-legend { font-size: 12.5px; color: var(--text-tertiary); margin-top: 10px; }
+    .mg-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .mg-say { margin-top: 14px; font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); min-height: 3.4em; }
+    .mg-ctl { padding: 18px 0; border-top: 1px solid var(--border-subtle); }
+    .mg-ctl:first-child { border-top: 0; padding-top: 0; }
+    .mg-ctl label, .mg-ctl .lab { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; }
+    .mg-ctl b { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .mg-ctl input[type=range] { width: 100%; accent-color: #3b82f6; height: 28px; }
+    .mg-num { display: flex; align-items: center; gap: 4px; padding: 0 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: #fff; }
+    .mg-num:focus-within { border-color: #3b82f6; }
+    .mg-num input { width: 6.6em; min-height: 42px; padding: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
+    .mg-num.sm input { width: 3.6em; }
+    .mg-ctl .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .mg-ctl .row label { margin-bottom: 0; }
+    .mg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .mg-chips button { padding: 9px 14px; min-height: 40px; background: rgba(255,255,255,.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-secondary); font-weight: 700; font-size: 13.5px; font-family: inherit; cursor: pointer; }
+    .mg-chips button[aria-pressed=true] { background: rgba(59,130,246,.15); border-color: #3b82f6; color: #fff; }
+    @media (max-width: 680px) {
+      .card-box { padding: 24px 20px; }
+      .bd-grid { grid-template-columns: 1fr 1fr; }
+      .res-amount { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ═══════ UNIFIED SINGLE GNB ═══════ -->
+  <nav class="gnb" role="navigation" aria-label="Main Navigation">
+    <a href="../" class="gnb-brand" aria-label="MAZA US Tools Home">
+      <div class="gnb-logo-symbol">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="gnb-logo-row">
+        <span class="gnb-logo-text"><span style="color:#fff;">MAZA</span> <span style="color:#60a5fa;">US</span></span>
+        <span class="gnb-ko-tag">Tools</span>
+      </div>
+    </a>
+
+    <div class="gnb-links">
+      <a href="../" class="gnb-link">
+        <i data-lucide="shopping-cart"></i>
+        <span>Amazon FBA</span>
+      </a>
+      <a href="./us-paycheck" class="gnb-link">
+        <i data-lucide="dollar-sign"></i>
+        <span>US Paycheck</span>
+      </a>
+      <a href="./stripe-fee" class="gnb-link">
+        <i data-lucide="credit-card"></i>
+        <span>Stripe Fee</span>
+      </a>
+      <a href="./unit-converter" class="gnb-link">
+        <i data-lucide="ruler"></i>
+        <span>Unit Converter</span>
+      </a>
+      <a href="./invoice-generator" class="gnb-link">
+        <i data-lucide="file-text"></i>
+        <span>Invoice</span>
+      </a>
+      <a href="./mortgage" class="gnb-link active">
+        <i data-lucide="home"></i>
+        <span>Mortgage</span>
+      </a>
+    </div>
+
+    <div class="gnb-right">
+      <a href="../../tools/mortgage" class="lang-toggle-btn" title="한국어로 전환">
+        <span>🇰🇷 한국어</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="card-box">
+      <h1 style="font-family:'Montserrat', sans-serif; font-size:28px; font-weight:900; margin-bottom:8px;">
+        Mortgage Calculator
+      </h1>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:28px;">
+        Set the home price, down payment, rate and term, or type your exact price and rate, to see your monthly payment and how much interest you pay before the loan is paid off.
+      </p>
+
+      <div class="result-hero">
+        <div class="res-label">Total interest over the loan</div>
+        <div class="res-amount" id="mgInt">$0</div>
+      </div>
+      <div class="bd-grid">
+        <div class="bd-card"><div class="t">Monthly payment (P&amp;I)</div><div class="v" id="mgPay">$0</div></div>
+        <div class="bd-card"><div class="t">Monthly with property tax</div><div class="v" id="mgPayTax">$0</div></div>
+        <div class="bd-card"><div class="t">Loan amount</div><div class="v" id="mgLoan">$0</div></div>
+        <div class="bd-card"><div class="t">Total of all payments</div><div class="v" id="mgAll">$0</div></div>
+      </div>
+
+      <canvas id="mgChart" role="img" aria-label="Amount paid each year. Red is interest, blue is principal"></canvas>
+      <p class="mg-legend"><i style="background:#f87171"></i>Interest &nbsp; <i style="background:#3b82f6"></i>Principal &nbsp;·&nbsp; Each bar is one year of payments. Tap a bar to see that year's interest and principal.</p>
+      <p class="mg-say" id="mgSay" aria-live="polite"></p>
+    </div>
+
+    <div class="card-box">
+      <div class="mg-ctl">
+        <div class="row"><label for="mgPriceN">Home price</label><span class="mg-num">$<input type="text" id="mgPriceN" inputmode="numeric" autocomplete="off" value="500,000"></span></div>
+        <input type="range" id="mgPrice" aria-label="Home price slider" min="100000" max="2000000" step="10000" value="500000">
+        <div class="mg-chips" id="mgPriceC">
+          <button type="button" data-v="300000">$300K</button>
+          <button type="button" data-v="500000">$500K</button>
+          <button type="button" data-v="800000">$800K</button>
+          <button type="button" data-v="1200000">$1.2M</button>
+        </div>
+      </div>
+      <div class="mg-ctl">
+        <label for="mgDown">Down payment <b id="mgDownV"></b></label>
+        <input type="range" id="mgDown" min="0" max="50" step="1" value="20">
+      </div>
+      <div class="mg-ctl">
+        <div class="row"><label for="mgRateN">Interest rate (annual)</label><span class="mg-num sm"><input type="text" id="mgRateN" inputmode="decimal" autocomplete="off" value="7.25">%</span></div>
+        <input type="range" id="mgRate" aria-label="Interest rate slider" min="2" max="10" step="0.125" value="7.25">
+      </div>
+      <div class="mg-ctl">
+        <div class="lab">Term <b id="mgTermV"></b></div>
+        <div class="mg-chips" id="mgTermC">
+          <button type="button" data-v="15">15 years</button>
+          <button type="button" data-v="20">20 years</button>
+          <button type="button" data-v="30">30 years</button>
+        </div>
+      </div>
+      <div class="mg-ctl">
+        <label for="mgTax">Property tax (% of price per year) <b id="mgTaxV"></b></label>
+        <input type="range" id="mgTax" min="0" max="3" step="0.1" value="1">
+      </div>
+    </div>
+
+    <!-- 광고: 계산기 아래·설명 위 (애드센스 광고 단위 mazaus-under-calculator, 12-03) -->
+    <div class="ad-under-calc" style="margin:28px 0;min-height:90px;text-align:center;">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8780016535760164" data-ad-slot="6438194370" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <article class="card-box" style="background:rgba(255,255,255,0.02); line-height:1.8;">
+      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">
+        <i data-lucide="book-open" style="width:20px;height:20px;color:#3b82f6;"></i>
+        Why mortgage interest adds up to so much
+      </h2>
+      <p style="margin-bottom:14px;color:var(--text-secondary);font-size:14.5px;">Interest is charged on what you still owe. At the start you owe almost the full amount, so interest is at its highest. On a 30-year loan at a rate above 7%, it takes more than 80% of the first year's payments. The higher the rate, the more red you see in the bars on the left. As the balance falls, more of the same payment goes to principal.</p>
+      <p style="margin-bottom:14px;color:var(--text-secondary);font-size:14.5px;">Switch the term from 30 years to 15. The monthly payment goes up, but total interest drops to less than half. Move the rate by half a point and the 30-year interest changes by tens of thousands of dollars.</p>
+      <p style="color:var(--text-secondary);font-size:14.5px;">In the US, property tax and homeowners insurance are often collected together with the mortgage payment. Property tax varies widely by state and county, so look up the rate where you plan to buy. On a conventional loan with less than 20% down you will usually pay private mortgage insurance (PMI) as well, and condos and planned communities add HOA dues.</p>
+    </article>
+  </main>
+  <section class="explainer" aria-label="How the mortgage calculator works">
+    <h2>How this mortgage calculator works</h2>
+    <div class="ex-box">
+      <p><strong>Loan amount</strong> = home price × (1 − down payment %)</p>
+      <p><strong>Monthly payment</strong> = loan × r ÷ (1 − (1 + r)<sup>−n</sup>) &nbsp;(r = annual rate ÷ 12, n = number of months)</p>
+      <p><strong>Total interest</strong> = monthly payment × n − loan</p>
+      <p><strong>Monthly with property tax</strong> = monthly payment + home price × tax rate ÷ 12</p>
+    </div>
+    <h3>Worked example</h3>
+    <p>A $500,000 home with 20% down means a $400,000 loan. At 7.25% for 30 years the monthly payment is <strong>$2,729</strong> and total interest is <strong>$582,334</strong>. Shorten the term to 15 years and the payment rises to $3,651 while interest falls to $257,261.</p>
+    <h3>Limits of this calculator</h3>
+    <p>It covers fixed-rate, fully amortizing loans paid monthly. Adjustable rates (ARM), homeowners insurance, PMI, HOA dues and closing costs are not included. Property tax is a simple estimate from the rate you enter; real bills depend on assessed value. The starting rate of 7.25% is an example set close to the 7.21% average for 30-year fixed loans that <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">Freddie Mac</a> reported on December 24, 2026. The average changes every week, so enter the rate from your own quote. This tool is for illustration and is not financial advice.</p>
+  </section>
+
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">
+          <span style="color:#fff;">MAZA</span> <span style="color:#60a5fa;">US</span> Tools
+        </div>
+        <p class="footer-brand-desc">
+          Smart financial &amp; e-commerce calculators for global sellers and creators.<br>
+          All computations are executed locally in your browser. Zero server data transfer.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="../">Amazon FBA Calculator</a></li>
+            <li><a href="./us-paycheck">US Paycheck Calculator</a></li>
+            <li><a href="./stripe-fee">Stripe &amp; PayPal Fee</a></li>
+            <li><a href="./unit-converter">Unit &amp; Size Converter</a></li>
+            <li><a href="./invoice-generator">Invoice Generator</a></li>
+            <li><a href="./mortgage">Mortgage Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="https://setupod.com" target="_blank" rel="noopener">SETUPOD</a></li>
+            <li><a href="https://mazastudio.kr" target="_blank" rel="noopener">MAZA Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../about">About</a></li>
+            <li><a href="../contact">Contact</a></li>
+            <li><a href="../privacy">Privacy Policy</a></li>
+            <li><a href="../terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width: var(--container-max); margin: 24px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); line-height: 1.8;">
+      CANDO KOREA | CEO: Yoonseo Cho | Business Reg: 885-32-01361 | E-Commerce License: 2023-Seongnam Bundang-0874<br>
+      Address: 7F #44, 12, Daewangpangyo-ro 645beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea | Tel: +82-10-8186-0010 | Email: hello@mazastudio.kr
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 MAZA US Tools by CANDO KOREA. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="../about">About</a>
+        <a href="../contact">Contact</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    (() => {
+      const L = {"year1": "Year 1", "yearN": "Year {n}", "fixed": "{y}-year fixed", "say": "{pct}% of your first {pay} payment is interest. The balance does not fall to half until year {half}, and total interest is {times}% of what you borrowed.", "look": "Year {y}: interest {i} · principal {p}"};
+      const $ = s => document.querySelector(s);
+      const amt = $('#mgPrice'), rate = $('#mgRate'), down = $('#mgDown'), tax = $('#mgTax');
+      const priceN = $('#mgPriceN'), rateN = $('#mgRateN');
+      // 계산은 이 두 값으로 한다. 막대는 정해진 칸으로만 움직여 7.21% 같은 값을 담지 못한다.
+      let price = +amt.value, ratePct = +rate.value;
+      let yrs = 30, look = null, Y = [], R = {};
+      const money = n => '$' + Math.max(0, Math.round(n)).toLocaleString('en-US');
+      const short = v => v >= 1e6 ? '$' + (Math.round(v/1e4)/100) + 'M' : '$' + Math.round(v/1e3) + 'K';
+      const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+      function calc(){
+        const P = price * (1 - down.value/100), r = ratePct / 100 / 12, n = yrs * 12;
+        const pay = P * r / (1 - Math.pow(1 + r, -n));
+        let bal = P, tot = 0, firstInt = 0, half = null; Y = [];
+        for (let k = 1; k <= n; k++){
+          const int = bal * r, pr = pay - int; bal -= pr; tot += int;
+          if (k === 1) firstInt = int;
+          if (half === null && bal <= P/2) half = Math.ceil(k/12);
+          const y = Math.ceil(k/12) - 1; (Y[y] = Y[y] || {int:0, pr:0}); Y[y].int += int; Y[y].pr += pr;
+        }
+        R = {price, P, tot, pay, firstInt, half, taxm: price * tax.value / 100 / 12};
+      }
+
+      function draw(){
+        const cv = $('#mgChart'), dpr = Math.min(window.devicePixelRatio||1, 2), w = cv.clientWidth, h = cv.clientHeight;
+        cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+        const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+        const top = 14, bot = h-24, N = Y.length, G = 46;
+        const max = Math.max(...Y.map(d => d.int + d.pr)) * 1.05, Yy = v => bot - (bot-top) * v / max;
+        const raw = max/3, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw/p, step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+        g.font = '11px Pretendard, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+        for (let v = step; v < max; v += step){ const y = Math.round(Yy(v)) + .5;
+          g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1; g.setLineDash([2,3]); g.beginPath(); g.moveTo(G,y); g.lineTo(w,y); g.stroke(); g.setLineDash([]);
+          g.fillStyle = '#94a3b8'; g.fillText(short(v), G-6, y); }
+        const slot = (w-G) / N, bw = Math.max(2, Math.min(26, slot * 0.72));
+        Y.forEach((d,i) => { const x = G + slot*i + (slot-bw)/2, yi = Yy(d.int), ys = Yy(d.int + d.pr);
+          g.globalAlpha = look === null || look === i ? 1 : .3;
+          g.fillStyle = '#f87171'; g.fillRect(x, yi, bw, bot - yi);
+          g.fillStyle = '#3b82f6'; g.fillRect(x, ys, bw, yi - ys); });
+        g.globalAlpha = 1;
+        g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(G,bot+.5); g.lineTo(w,bot+.5); g.stroke();
+        g.fillStyle = '#94a3b8'; g.textBaseline = 'alphabetic'; g.font = '12px Pretendard, sans-serif';
+        g.textAlign = 'left'; g.fillText(L.year1, G, h-6); g.textAlign = 'right'; g.fillText(fill(L.yearN, {n: N}), w, h-6);
+      }
+
+      function paint(){
+        calc();
+        if (document.activeElement !== priceN) priceN.value = price.toLocaleString('en-US');
+        if (document.activeElement !== rateN) rateN.value = String(ratePct);
+        $('#mgDownV').textContent = down.value + '% · ' + money(R.price - R.P);
+        $('#mgTermV').textContent = fill(L.fixed, {y: yrs});
+        $('#mgTaxV').textContent = (+tax.value).toFixed(1) + '%';
+        $('#mgInt').textContent = money(R.tot);
+        $('#mgInt').style.fontSize = R.tot >= 1e7 ? '28px' : '';
+        $('#mgPay').textContent = money(R.pay);
+        $('#mgPayTax').textContent = money(R.pay + R.taxm);
+        $('#mgLoan').textContent = money(R.P);
+        $('#mgAll').textContent = money(R.P + R.tot);
+        $('#mgSay').textContent = look !== null && look < Y.length
+          ? fill(L.look, {y: look+1, i: money(Y[look].int), p: money(Y[look].pr)})
+          : fill(L.say, {pay: money(R.pay), pct: Math.round(R.firstInt / R.pay * 100), half: R.half, times: (R.tot / R.P * 100).toFixed(0)});
+        document.querySelectorAll('#mgPriceC button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === price)));
+        document.querySelectorAll('#mgTermC button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === yrs)));
+        draw();
+      }
+
+      amt.addEventListener('input', () => { price = +amt.value; });
+      rate.addEventListener('input', () => { ratePct = +rate.value; });
+      [amt, rate, down, tax].forEach(el => el.addEventListener('input', () => { look = null; paint(); }));
+      // 직접 입력: 적는 동안에는 범위 안의 값만 계산하고, 칸을 벗어나면 범위 안으로 맞춘다.
+      const typed = (el, min, max, digits, set) => {
+        const read = () => { const t = el.value.replace(/[,\s$%]/g, ''); return /^\d*\.?\d*$/.test(t) && /\d/.test(t) ? +(+t).toFixed(digits) : NaN; };
+        el.addEventListener('focus', () => el.select());
+        el.addEventListener('input', () => { const v = read(); if (v >= min && v <= max){ set(v); look = null; paint(); } });
+        el.addEventListener('blur', () => { const v = read(); if (!isNaN(v)) set(Math.min(max, Math.max(min, v))); look = null; paint(); });
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+      };
+      typed(priceN, 10000, 10000000, 0, v => { price = v; amt.value = v; });
+      typed(rateN, 0.1, 20, 3, v => { ratePct = v; rate.value = v; });
+      $('#mgPriceC').onclick = e => { const b = e.target.closest('button'); if (b){ price = +b.dataset.v; amt.value = price; look = null; paint(); } };
+      $('#mgTermC').onclick = e => { const b = e.target.closest('button'); if (b){ yrs = +b.dataset.v; look = null; paint(); } };
+      const cv = $('#mgChart'); let dn = false;
+      const at = e => { const b = cv.getBoundingClientRect(); look = Math.max(0, Math.min(Y.length-1, Math.floor((e.clientX-b.left-46)/(b.width-46)*Y.length))); paint(); };
+      cv.addEventListener('pointerdown', e => { dn = true; at(e); });
+      cv.addEventListener('pointermove', e => { if (dn || e.pointerType === 'mouse') at(e); });
+      ['pointerup','pointercancel'].forEach(n => cv.addEventListener(n, () => { dn = false; }));
+      cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'){ look = null; paint(); } });
+      window.addEventListener('resize', draw);
+      paint();
+    })();
+  </script>
+</body>
+</html>

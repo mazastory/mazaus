@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JG50NZJBT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2JG50NZJBT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>미국 모기지 계산기: 한 달 납부액과 총 이자 | MAZA US Tools</title>
+  <meta name="description" content="집값, 다운페이, 금리, 기간을 넣으면 미국 주택담보대출(모기지)의 한 달 납부액과 다 갚을 때까지 내는 이자를 달러로 계산합니다. 재산세를 더한 한 달 부담과 해마다의 원금·이자 비중도 함께 보여 줍니다.">
+  <meta name="keywords" content="미국 모기지 계산기, 모기지 이자 계산, 미국 집 대출, 다운페이, mortgage calculator, 30년 고정 모기지">
+
+  <!-- Hreflang -->
+  <link rel="canonical" href="https://mazaus.com/tools/mortgage">
+  <link rel="alternate" hreflang="ko" href="https://mazaus.com/tools/mortgage">
+  <link rel="alternate" hreflang="en" href="https://mazaus.com/en/tools/mortgage">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MAZA US Tools">
+  <meta property="og:title" content="미국 모기지 계산기 | MAZA US">
+  <meta property="og:description" content="집값·다운페이·금리로 한 달 납부액과 총 이자를 달러로 계산">
+  <meta property="og:url" content="https://mazaus.com/tools/mortgage">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8780016535760164" crossorigin="anonymous"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "미국 모기지 계산기",
+    "url": "https://mazaus.com/tools/mortgage",
+    "description": "미국 주택담보대출의 한 달 납부액과 총 이자를 계산하는 웹 도구",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <!-- Fonts & Lucide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/gnb.css">
+
+  <style>
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .card-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 36px; margin-bottom: 24px; }
+    .result-hero { background: linear-gradient(135deg, rgba(248,113,113,.10) 0%, rgba(59,130,246,.08) 100%); border: 1px solid rgba(248,113,113,.30); border-radius: var(--radius-lg); padding: 28px; text-align: center; margin-bottom: 16px; }
+    .res-label { font-size: 13px; font-weight: 700; color: #fca5a5; margin-bottom: 6px; }
+    .res-amount { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .bd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .bd-card { background: rgba(255,255,255,.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+    .bd-card .t { font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 4px; }
+    .bd-card .v { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    #mgChart { display: block; width: 100%; height: 230px; touch-action: pan-y; cursor: pointer; }
+    .mg-legend { font-size: 12.5px; color: var(--text-tertiary); margin-top: 10px; }
+    .mg-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .mg-say { margin-top: 14px; font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); min-height: 3.4em; }
+    .mg-ctl { padding: 18px 0; border-top: 1px solid var(--border-subtle); }
+    .mg-ctl:first-child { border-top: 0; padding-top: 0; }
+    .mg-ctl label, .mg-ctl .lab { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; }
+    .mg-ctl b { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .mg-ctl input[type=range] { width: 100%; accent-color: #3b82f6; height: 28px; }
+    .mg-num { display: flex; align-items: center; gap: 4px; padding: 0 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: #fff; }
+    .mg-num:focus-within { border-color: #3b82f6; }
+    .mg-num input { width: 6.6em; min-height: 42px; padding: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
+    .mg-num.sm input { width: 3.6em; }
+    .mg-ctl .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .mg-ctl .row label { margin-bottom: 0; }
+    .mg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .mg-chips button { padding: 9px 14px; min-height: 40px; background: rgba(255,255,255,.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-secondary); font-weight: 700; font-size: 13.5px; font-family: inherit; cursor: pointer; }
+    .mg-chips button[aria-pressed=true] { background: rgba(59,130,246,.15); border-color: #3b82f6; color: #fff; }
+    @media (max-width: 680px) {
+      .card-box { padding: 24px 20px; }
+      .bd-grid { grid-template-columns: 1fr 1fr; }
+      .res-amount { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ═══════ UNIFIED SINGLE GNB ═══════ -->
+  <nav class="gnb" role="navigation" aria-label="메인 네비게이션">
+    <a href="../" class="gnb-brand" aria-label="MAZA US Tools 홈">
+      <div class="gnb-logo-symbol">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="gnb-logo-row">
+        <span class="gnb-logo-text"><span style="color:#fff;">MAZA</span> <span class="text-gradient-blue">US</span></span>
+        <span class="gnb-ko-tag">Tools</span>
+      </div>
+    </a>
+
+    <div class="gnb-links">
+      <a href="../" class="gnb-link">
+        <i data-lucide="shopping-cart"></i>
+        <span>아마존 FBA</span>
+      </a>
+      <a href="./us-paycheck" class="gnb-link">
+        <i data-lucide="dollar-sign"></i>
+        <span>미국 연봉 계산기</span>
+      </a>
+      <a href="./stripe-fee" class="gnb-link">
+        <i data-lucide="credit-card"></i>
+        <span>스트라이프 수수료</span>
+      </a>
+      <a href="./unit-converter" class="gnb-link">
+        <i data-lucide="ruler"></i>
+        <span>단위·사이즈 변환</span>
+      </a>
+      <a href="./invoice-generator" class="gnb-link">
+        <i data-lucide="file-text"></i>
+        <span>영문 인보이스</span>
+      </a>
+      <a href="./mortgage" class="gnb-link active">
+        <i data-lucide="home"></i>
+        <span>모기지 계산기</span>
+      </a>
+    </div>
+
+    <div class="gnb-right">
+      <a href="../en/tools/mortgage" class="lang-toggle-btn" title="Switch to English">
+        <span>🇺🇸 English</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="card-box">
+      <h1 style="font-family:'Montserrat', sans-serif; font-size:28px; font-weight:900; margin-bottom:8px;">
+        미국 모기지 계산기
+      </h1>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:28px;">
+        집값과 금리는 숫자로 직접 적어도 됩니다. 값을 바꾸면 한 달 납부액과 다 갚을 때까지 이자로 내는 돈이 달러로 바로 나옵니다.
+      </p>
+
+      <div class="result-hero">
+        <div class="res-label">다 갚을 때까지 내는 이자</div>
+        <div class="res-amount" id="mgInt">$0</div>
+      </div>
+      <div class="bd-grid">
+        <div class="bd-card"><div class="t">한 달 납부액 (원금+이자)</div><div class="v" id="mgPay">$0</div></div>
+        <div class="bd-card"><div class="t">재산세 포함 한 달</div><div class="v" id="mgPayTax">$0</div></div>
+        <div class="bd-card"><div class="t">빌리는 돈</div><div class="v" id="mgLoan">$0</div></div>
+        <div class="bd-card"><div class="t">모두 합쳐 내는 돈</div><div class="v" id="mgAll">$0</div></div>
+      </div>
+
+      <canvas id="mgChart" role="img" aria-label="해마다 낸 돈. 빨강은 이자, 파랑은 원금"></canvas>
+      <p class="mg-legend"><i style="background:#f87171"></i>이자 &nbsp; <i style="background:#3b82f6"></i>원금 &nbsp;·&nbsp; 막대 하나가 한 해에 낸 돈입니다. 막대를 누르면 그 해의 이자와 원금이 보입니다.</p>
+      <p class="mg-say" id="mgSay" aria-live="polite"></p>
+    </div>
+
+    <div class="card-box">
+      <div class="mg-ctl">
+        <div class="row"><label for="mgPriceN">집값</label><span class="mg-num">$<input type="text" id="mgPriceN" inputmode="numeric" autocomplete="off" value="500,000"></span></div>
+        <input type="range" id="mgPrice" aria-label="집값 막대" min="100000" max="2000000" step="10000" value="500000">
+        <div class="mg-chips" id="mgPriceC">
+          <button type="button" data-v="300000">$300K</button>
+          <button type="button" data-v="500000">$500K</button>
+          <button type="button" data-v="800000">$800K</button>
+          <button type="button" data-v="1200000">$1.2M</button>
+        </div>
+      </div>
+      <div class="mg-ctl">
+        <label for="mgDown">다운페이 <b id="mgDownV"></b></label>
+        <input type="range" id="mgDown" min="0" max="50" step="1" value="20">
+      </div>
+      <div class="mg-ctl">
+        <div class="row"><label for="mgRateN">금리 (연)</label><span class="mg-num sm"><input type="text" id="mgRateN" inputmode="decimal" autocomplete="off" value="7.25">%</span></div>
+        <input type="range" id="mgRate" aria-label="금리 막대" min="2" max="10" step="0.125" value="7.25">
+      </div>
+      <div class="mg-ctl">
+        <div class="lab">기간 <b id="mgTermV"></b></div>
+        <div class="mg-chips" id="mgTermC">
+          <button type="button" data-v="15">15년</button>
+          <button type="button" data-v="20">20년</button>
+          <button type="button" data-v="30">30년</button>
+        </div>
+      </div>
+      <div class="mg-ctl">
+        <label for="mgTax">재산세 (집값의 연 %) <b id="mgTaxV"></b></label>
+        <input type="range" id="mgTax" min="0" max="3" step="0.1" value="1">
+      </div>
+    </div>
+
+    <!-- 광고: 계산기 아래·설명 위 (애드센스 광고 단위 mazaus-under-calculator, 12-03) -->
+    <div class="ad-under-calc" style="margin:28px 0;min-height:90px;text-align:center;">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8780016535760164" data-ad-slot="6438194370" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <article class="card-box" style="background:rgba(255,255,255,0.02); line-height:1.8;">
+      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">
+        <i data-lucide="book-open" style="width:20px;height:20px;color:#3b82f6;"></i>
+        모기지 이자가 이렇게 큰 까닭
+      </h2>
+      <p style="margin-bottom:14px;color:var(--text-secondary);font-size:14.5px;">이자는 남은 빚에 붙습니다. 처음에는 빚이 거의 그대로라 이자가 가장 많고, 그래서 금리가 7%대인 30년 대출은 첫해 납부액의 80% 이상이 이자로 나갑니다. 위 그림에서 금리가 높을수록 앞쪽 막대에 빨강이 많은 이유입니다. 해가 갈수록 빚이 줄면서 같은 납부액 안에서 원금 몫이 커집니다.</p>
+      <p style="margin-bottom:14px;color:var(--text-secondary);font-size:14.5px;">기간을 30년에서 15년으로 바꿔 보세요. 한 달 납부액은 늘지만 이자 합계는 절반 아래로 떨어집니다. 금리를 0.5%만 움직여도 30년 이자가 수만 달러씩 달라지는 것도 확인할 수 있습니다.</p>
+      <p style="color:var(--text-secondary);font-size:14.5px;">미국에서는 재산세와 집 보험료를 모기지 납부액에 묶어 내는 경우가 많습니다. 재산세는 주와 카운티마다 크게 달라서, 사려는 지역의 세율을 찾아 넣어 보세요. 일반 대출(conventional loan)에서 다운페이가 20%보다 적으면 대출 보험료(PMI)가 더 붙는 것이 보통이고, 콘도나 단지형 주택은 관리비(HOA)가 따로 있습니다.</p>
+    </article>
+  </main>
+  <section class="explainer" aria-label="모기지 계산기 설명">
+    <h2>모기지 계산기는 이렇게 계산합니다</h2>
+    <div class="ex-box">
+      <p><strong>빌리는 돈</strong> = 집값 × (1 − 다운페이 비율)</p>
+      <p><strong>한 달 납부액</strong> = 빌리는 돈 × r ÷ (1 − (1 + r)<sup>−n</sup>) &nbsp;(r = 연 금리 ÷ 12, n = 개월 수)</p>
+      <p><strong>이자 합계</strong> = 한 달 납부액 × n − 빌리는 돈</p>
+      <p><strong>재산세 포함 한 달</strong> = 한 달 납부액 + 집값 × 재산세율 ÷ 12</p>
+    </div>
+    <h3>계산 예시</h3>
+    <p>집값 $500,000에 다운페이 20%면 빌리는 돈은 $400,000입니다. 금리 7.25%, 30년이면 한 달 납부액은 <strong>$2,729</strong>, 30년 동안 내는 이자는 <strong>$582,334</strong>입니다. 같은 조건에서 15년으로 줄이면 한 달 납부액은 $3,651로 늘고 이자는 $257,261로 줄어듭니다.</p>
+    <h3>이 계산기의 한계</h3>
+    <p>고정 금리로 매달 한 번 갚는 방식(원리금 균등 상환)만 계산합니다. 변동 금리(ARM), 집 보험료, PMI, HOA, 클로징 비용은 넣지 않았습니다. 재산세는 입력한 비율을 집값에 곱한 단순 추정이고 실제 세금은 과세 평가액에 따라 달라집니다. 처음 보이는 금리 7.25%는 2026년 12월 24일 <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">프레디맥(Freddie Mac)</a>이 발표한 30년 고정 평균 7.21%에 가깝게 잡은 예시입니다. 평균 금리는 매주 바뀌니 받은 견적의 금리를 적어 계산하세요. 이 도구는 이해를 돕기 위한 것이고 대출을 권하거나 금융 자문을 대신하지 않습니다.</p>
+  </section>
+
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">
+          <span style="color:#fff;">MAZA</span> <span style="color:#60a5fa;">US</span> Tools
+        </div>
+        <p class="footer-brand-desc">
+          Smart financial &amp; e-commerce calculators for global sellers and creators.<br>
+          All computations are executed locally in your browser. Zero server data transfer.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>도구 (Tools)</h4>
+          <ul>
+            <li><a href="../">아마존 FBA 계산기</a></li>
+            <li><a href="./us-paycheck">미국 주별 세금 계산기</a></li>
+            <li><a href="./stripe-fee">스트라이프 수수료</a></li>
+            <li><a href="./unit-converter">단위 변환기</a></li>
+            <li><a href="./invoice-generator">영문 인보이스</a></li>
+            <li><a href="./mortgage">미국 모기지 계산기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>패밀리 생태계</h4>
+          <ul>
+            <li><a href="https://setupod.com" target="_blank" rel="noopener">SETUPOD</a></li>
+            <li><a href="https://mazastudio.kr" target="_blank" rel="noopener">MAZA Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>회사 및 법적 고지</h4>
+          <ul>
+            <li><a href="../about">회사 소개 (About)</a></li>
+            <li><a href="../contact">고객센터 (Contact)</a></li>
+            <li><a href="../privacy">개인정보처리방침</a></li>
+            <li><a href="../terms">이용약관</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width: var(--container-max); margin: 24px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); line-height: 1.8;">
+      캔두코리아 (CANDO KOREA) | 대표: 조윤서 | 사업자등록번호: 885-32-01361 | 통신판매업신고: 제 2023-성남분당A-0874 호<br>
+      사업장 소재지: 경기도 성남시 분당구 대왕판교로645번길 12, 7층 44호(삼평동, 경기창조경제혁신센터) | 전화: 010-8186-0010 | 이메일: hello@mazastudio.kr
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 MAZA US Tools by 캔두코리아. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="../about">About</a>
+        <a href="../contact">Contact</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    (() => {
+      const L = {"year1": "1년째", "yearN": "{n}년째", "fixed": "{y}년 고정", "say": "첫 달 납부액 {pay} 가운데 {pct}%가 이자입니다. 남은 빚이 절반으로 줄어드는 것은 {half}년째이고, 이자 합계는 빌린 돈의 {times}%입니다.", "look": "{y}년째: 이자 {i} · 원금 {p}"};
+      const $ = s => document.querySelector(s);
+      const amt = $('#mgPrice'), rate = $('#mgRate'), down = $('#mgDown'), tax = $('#mgTax');
+      const priceN = $('#mgPriceN'), rateN = $('#mgRateN');
+      // 계산은 이 두 값으로 한다. 막대는 정해진 칸으로만 움직여 7.21% 같은 값을 담지 못한다.
+      let price = +amt.value, ratePct = +rate.value;
+      let yrs = 30, look = null, Y = [], R = {};
+      const money = n => '$' + Math.max(0, Math.round(n)).toLocaleString('en-US');
+      const short = v => v >= 1e6 ? '$' + (Math.round(v/1e4)/100) + 'M' : '$' + Math.round(v/1e3) + 'K';
+      const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+      function calc(){
+        const P = price * (1 - down.value/100), r = ratePct / 100 / 12, n = yrs * 12;
+        const pay = P * r / (1 - Math.pow(1 + r, -n));
+        let bal = P, tot = 0, firstInt = 0, half = null; Y = [];
+        for (let k = 1; k <= n; k++){
+          const int = bal * r, pr = pay - int; bal -= pr; tot += int;
+          if (k === 1) firstInt = int;
+          if (half === null && bal <= P/2) half = Math.ceil(k/12);
+          const y = Math.ceil(k/12) - 1; (Y[y] = Y[y] || {int:0, pr:0}); Y[y].int += int; Y[y].pr += pr;
+        }
+        R = {price, P, tot, pay, firstInt, half, taxm: price * tax.value / 100 / 12};
+      }
+
+      function draw(){
+        const cv = $('#mgChart'), dpr = Math.min(window.devicePixelRatio||1, 2), w = cv.clientWidth, h = cv.clientHeight;
+        cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+        const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+        const top = 14, bot = h-24, N = Y.length, G = 46;
+        const max = Math.max(...Y.map(d => d.int + d.pr)) * 1.05, Yy = v => bot - (bot-top) * v / max;
+        const raw = max/3, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw/p, step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+        g.font = '11px Pretendard, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+        for (let v = step; v < max; v += step){ const y = Math.round(Yy(v)) + .5;
+          g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1; g.setLineDash([2,3]); g.beginPath(); g.moveTo(G,y); g.lineTo(w,y); g.stroke(); g.setLineDash([]);
+          g.fillStyle = '#94a3b8'; g.fillText(short(v), G-6, y); }
+        const slot = (w-G) / N, bw = Math.max(2, Math.min(26, slot * 0.72));
+        Y.forEach((d,i) => { const x = G + slot*i + (slot-bw)/2, yi = Yy(d.int), ys = Yy(d.int + d.pr);
+          g.globalAlpha = look === null || look === i ? 1 : .3;
+          g.fillStyle = '#f87171'; g.fillRect(x, yi, bw, bot - yi);
+          g.fillStyle = '#3b82f6'; g.fillRect(x, ys, bw, yi - ys); });
+        g.globalAlpha = 1;
+        g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(G,bot+.5); g.lineTo(w,bot+.5); g.stroke();
+        g.fillStyle = '#94a3b8'; g.textBaseline = 'alphabetic'; g.font = '12px Pretendard, sans-serif';
+        g.textAlign = 'left'; g.fillText(L.year1, G, h-6); g.textAlign = 'right'; g.fillText(fill(L.yearN, {n: N}), w, h-6);
+      }
+
+      function paint(){
+        calc();
+        if (document.activeElement !== priceN) priceN.value = price.toLocaleString('en-US');
+        if (document.activeElement !== rateN) rateN.value = String(ratePct);
+        $('#mgDownV').textContent = down.value + '% · ' + money(R.price - R.P);
+        $('#mgTermV').textContent = fill(L.fixed, {y: yrs});
+        $('#mgTaxV').textContent = (+tax.value).toFixed(1) + '%';
+        $('#mgInt').textContent = money(R.tot);
+        $('#mgInt').style.fontSize = R.tot >= 1e7 ? '28px' : '';
+        $('#mgPay').textContent = money(R.pay);
+        $('#mgPayTax').textContent = money(R.pay + R.taxm);
+        $('#mgLoan').textContent = money(R.P);
+        $('#mgAll').textContent = money(R.P + R.tot);
+        $('#mgSay').textContent = look !== null && look < Y.length
+          ? fill(L.look, {y: look+1, i: money(Y[look].int), p: money(Y[look].pr)})
+          : fill(L.say, {pay: money(R.pay), pct: Math.round(R.firstInt / R.pay * 100), half: R.half, times: (R.tot / R.P * 100).toFixed(0)});
+        document.querySelectorAll('#mgPriceC button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === price)));
+        document.querySelectorAll('#mgTermC button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === yrs)));
+        draw();
+      }
+
+      amt.addEventListener('input', () => { price = +amt.value; });
+      rate.addEventListener('input', () => { ratePct = +rate.value; });
+      [amt, rate, down, tax].forEach(el => el.addEventListener('input', () => { look = null; paint(); }));
+      // 직접 입력: 적는 동안에는 범위 안의 값만 계산하고, 칸을 벗어나면 범위 안으로 맞춘다.
+      const typed = (el, min, max, digits, set) => {
+        const read = () => { const t = el.value.replace(/[,\s$%]/g, ''); return /^\d*\.?\d*$/.test(t) && /\d/.test(t) ? +(+t).toFixed(digits) : NaN; };
+        el.addEventListener('focus', () => el.select());
+        el.addEventListener('input', () => { const v = read(); if (v >= min && v <= max){ set(v); look = null; paint(); } });
+        el.addEventListener('blur', () => { const v = read(); if (!isNaN(v)) set(Math.min(max, Math.max(min, v))); look = null; paint(); });
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+      };
+      typed(priceN, 10000, 10000000, 0, v => { price = v; amt.value = v; });
+      typed(rateN, 0.1, 20, 3, v => { ratePct = v; rate.value = v; });
+      $('#mgPriceC').onclick = e => { const b = e.target.closest('button'); if (b){ price = +b.dataset.v; amt.value = price; look = null; paint(); } };
+      $('#mgTermC').onclick = e => { const b = e.target.closest('button'); if (b){ yrs = +b.dataset.v; look = null; paint(); } };
+      const cv = $('#mgChart'); let dn = false;
+      const at = e => { const b = cv.getBoundingClientRect(); look = Math.max(0, Math.min(Y.length-1, Math.floor((e.clientX-b.left-46)/(b.width-46)*Y.length))); paint(); };
+      cv.addEventListener('pointerdown', e => { dn = true; at(e); });
+      cv.addEventListener('pointermove', e => { if (dn || e.pointerType === 'mouse') at(e); });
+      ['pointerup','pointercancel'].forEach(n => cv.addEventListener(n, () => { dn = false; }));
+      cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'){ look = null; paint(); } });
+      window.addEventListener('resize', draw);
+      paint();
+    })();
+  </script>
+</body>
+</html>
