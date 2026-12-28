@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JG50NZJBT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2JG50NZJBT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W-2 12번 칸 TT 뜻: 초과근무 수당, 얼마나 공제받을 수 있을까 | MAZA US Tools</title>
+  <meta name="description" content="2026년분 미국 W-2 12번 칸의 TT가 무엇인지, 초과근무 공제가 어떻게 계산되는지, 금액이 빠졌을 때 할 일을 정리했습니다. 아낄 수 있는 연방 소득세도 계산해 볼 수 있습니다.">
+  <link rel="canonical" href="https://mazaus.com/guides/w2-box-12-code-tt">
+  <link rel="alternate" hreflang="ko" href="https://mazaus.com/guides/w2-box-12-code-tt">
+  <link rel="alternate" hreflang="en" href="https://mazaus.com/en/guides/w2-box-12-code-tt">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8780016535760164" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/gnb.css">
+
+  <style>
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .doc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      line-height: 1.8;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .doc-box h1 { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 20px; }
+    .doc-box h2 { font-size: 18px; font-weight: 800; color: #93c5fd; margin: 28px 0 10px; }
+    .doc-box p { margin-bottom: 12px; }
+    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .eco-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+    .eco-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .eco-card h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .eco-card p { font-size: 12.5px; color: var(--text-tertiary); margin: 0; }
+
+    .doc-box table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 16px; }
+    .doc-box th, .doc-box td { border: 1px solid var(--border-subtle); padding: 8px 10px; text-align: left; }
+    .doc-box th { color: #fff; background: rgba(255,255,255,0.04); }
+    .doc-box ul, .doc-box ol { padding-left: 22px; margin: 0 0 12px; }
+    .doc-box li { margin-bottom: 6px; }
+    .doc-box a { color: #93c5fd; text-decoration: underline; }
+    .doc-box .ex-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 18px; margin: 12px 0 16px; }
+    .doc-box .ex-note { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.35); color: #fde68a; border-radius: 12px; padding: 12px 16px; margin: 20px 0 0; font-size: 13.5px; line-height: 1.7; }
+    @media (max-width: 680px) {
+      .doc-box { padding: 28px 20px; }
+      .doc-box th, .doc-box td { padding: 8px 6px; font-size: 13px; }
+      .doc-box td:first-child { word-break: keep-all; }
+    }
+    .doc-box .lead-meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 18px; }
+    .tt-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.35); border-radius: var(--radius-lg); padding: 22px; margin: 18px 0 24px; }
+    .tt-field { min-width: 0; }
+    .tt-field:first-child { grid-column: 1 / -1; }
+    .tt-field label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .tt-field select, .tt-num { width: 100%; min-height: 46px; padding: 0 12px; background: #111827; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: #fff; font: inherit; font-size: 16px; font-weight: 700; }
+    .tt-num { display: flex; align-items: center; gap: 4px; }
+    .tt-num input { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
+    .tt-num:focus-within, .tt-field select:focus { border-color: #3b82f6; outline: 2px solid rgba(59,130,246,0.35); }
+    .tt-out { grid-column: 1 / -1; text-align: center; padding-top: 6px; }
+    .tt-cap { font-size: 13px; font-weight: 700; color: #93c5fd; }
+    .tt-big { font-family: 'Montserrat', sans-serif; font-size: 40px; line-height: 1.3; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .tt-sub strong { color: #fff; }
+    .doc-box .tt-msg { min-height: 1.8em; margin: 6px 0 0; font-size: 13px; color: #fde68a; }
+    @media (max-width: 359px) { .doc-box th, .doc-box td { padding: 8px 3px; font-size: 12px; overflow-wrap: anywhere; } }
+    @media (max-width: 560px) { .tt-calc { grid-template-columns: 1fr; padding: 18px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ═══════ UNIFIED SINGLE GNB ═══════ -->
+  <nav class="gnb" role="navigation" aria-label="메인 네비게이션">
+    <a href="../" class="gnb-brand" aria-label="MAZA US Tools 홈">
+      <div class="gnb-logo-symbol">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="gnb-logo-row">
+        <span class="gnb-logo-text">
+          <span style="color:#fff;">MAZA</span> <span class="text-gradient-blue">US</span>
+        </span>
+        <span class="gnb-ko-tag">Tools</span>
+      </div>
+    </a>
+
+    <div class="gnb-links">
+      <a href="../" class="gnb-link">
+        <i data-lucide="shopping-cart"></i>
+        <span>아마존 FBA</span>
+      </a>
+      <a href="../tools/us-paycheck" class="gnb-link">
+        <i data-lucide="dollar-sign"></i>
+        <span>미국 연봉 계산기</span>
+      </a>
+      <a href="../tools/stripe-fee" class="gnb-link">
+        <i data-lucide="credit-card"></i>
+        <span>스트라이프 수수료</span>
+      </a>
+      <a href="../tools/unit-converter" class="gnb-link">
+        <i data-lucide="ruler"></i>
+        <span>단위·사이즈 변환</span>
+      </a>
+      <a href="../tools/invoice-generator" class="gnb-link">
+        <i data-lucide="file-text"></i>
+        <span>영문 인보이스</span>
+      </a>
+      <a href="../tools/mortgage" class="gnb-link">
+        <i data-lucide="home"></i>
+        <span>모기지 계산기</span>
+      </a>
+    </div>
+
+    <div class="gnb-right">
+      <a href="../en/guides/w2-box-12-code-tt" class="lang-toggle-btn" title="Switch to English">
+        <span>🇺🇸 English</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <article class="doc-box">
+      <h1>W-2 12번 칸 TT 뜻: 초과근무 수당, 얼마나 공제받을 수 있을까</h1>
+      <div class="lead-meta">최종 업데이트: 2026년 12월 28일</div>
+
+<p>2026년분 W-2의 12번 칸에 <strong>TT</strong>와 금액이 적혀 있다면, 그 금액이 한 해 동안 받은 «공제 대상 초과근무 수당»입니다. 흔히 «no tax on overtime»이라고 부르는 연방 소득 공제를 신청할 때 이 숫자를 씁니다. 더 내야 할 세금도, 돌려받을 환급금도 아닙니다.</p>
+<p>아래에 금액을 넣으면 연방 소득세가 대략 얼마나 줄어드는지 볼 수 있습니다.</p>
+
+<section class="tt-calc" aria-label="초과근무 공제 계산기">
+  <div class="tt-field">
+    <label for="ttStatus">신고 방식</label>
+    <select id="ttStatus"><option value="single">독신</option><option value="hoh">세대주</option><option value="joint">부부 공동 신고</option></select>
+  </div>
+  <div class="tt-field">
+    <label for="ttAmount">12번 칸 TT 금액 (W-2 모두 합쳐서)</label>
+    <span class="tt-num">$<input type="text" id="ttAmount" inputmode="decimal" autocomplete="off" value="6,000" aria-describedby="ttMsg"></span>
+  </div>
+  <div class="tt-field">
+    <label for="ttWages">1번 칸 급여 (W-2 모두 합쳐서)</label>
+    <span class="tt-num">$<input type="text" id="ttWages" inputmode="decimal" autocomplete="off" value="80,400" aria-describedby="ttMsg"></span>
+  </div>
+  <div class="tt-out" aria-live="polite">
+    <div class="tt-cap">아낄 수 있는 연방 소득세(예상)</div>
+    <div class="tt-big" id="ttSave">$1,320</div>
+    <div class="tt-sub">초과근무 공제액: <strong id="ttDed">$6,000</strong></div>
+    <p class="tt-msg" id="ttMsg"></p>
+  </div>
+</section>
+<script>
+(() => {
+  // 2026 Schedule 1-A Part III(16~27줄) + Rev. Proc. 2025-32 세율·표준공제. 확인일 2026-12-28.
+  const R = [.10, .12, .22, .24, .32, .35, .37];
+  const Y = {
+    single: { std: 16100, cap: 12500, lim: 150000, top: [12400, 50400, 105700, 201775, 256225, 640600] },
+    hoh:    { std: 24150, cap: 12500, lim: 150000, top: [17700, 67450, 105700, 201750, 256200, 640600] },
+    joint:  { std: 32200, cap: 25000, lim: 300000, top: [24800, 100800, 211400, 403550, 512450, 768700] }
+  };
+  const T = {"num": "두 칸 모두 숫자로 넣어 주세요.", "more": "TT가 1번 칸 급여보다 큽니다. 두 금액을 다시 확인해 주세요.", "over": "TT가 한도 #를 넘어 한도까지만 계산했습니다.", "cut": "소득이 기준을 넘어 공제가 # 줄었습니다.", "zero": "이 소득에서는 공제가 0이 됩니다.", "notax": "표준공제만으로 이미 낼 연방 소득세가 없어 더 줄어들 세금이 없습니다.", "part": "세금을 매길 소득이 적어 공제 일부는 쓰이지 않습니다."};
+  const $ = id => document.getElementById(id);
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  const num = el => { const t = el.value.replace(/[,\s$]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const tax = (x, top) => { let t = 0, lo = 0; for (let i = 0; i < 7 && x > lo; i++) { const hi = top[i] ?? Infinity; t += (Math.min(x, hi) - lo) * R[i]; lo = hi; } return t; };
+  const calc = (s, tt, w) => {
+    const y = Y[s], capped = Math.min(tt, y.cap);
+    const cut = Math.floor(Math.max(0, w - y.lim) / 1000) * 100;
+    const ded = Math.max(0, capped - cut), base = Math.max(0, w - y.std);
+    return { ded, cut, over: tt > y.cap, cap: y.cap, base, save: tax(base, y.top) - tax(Math.max(0, base - ded), y.top) };
+  };
+  const paint = () => {
+    const s = $('ttStatus').value, tt = num($('ttAmount')), w = num($('ttWages'));
+    const bad = isNaN(tt) || isNaN(w) ? T.num : tt > w ? T.more : '';
+    if (bad) { $('ttSave').textContent = $('ttDed').textContent = '–'; $('ttMsg').textContent = bad; return; }
+    const r = calc(s, tt, w), m = [];
+    if (r.over) m.push(T.over.replace('#', usd(r.cap)));
+    if (r.cut && tt) m.push(r.ded ? T.cut.replace('#', usd(r.cut)) : T.zero);
+    if (tt && !r.base) m.push(T.notax); else if (r.ded > r.base) m.push(T.part);
+    $('ttSave').textContent = usd(r.save); $('ttDed').textContent = usd(r.ded); $('ttMsg').textContent = m.join(' ');
+  };
+  for (const id of ['ttAmount', 'ttWages']) {
+    $(id).addEventListener('input', paint);
+    $(id).addEventListener('blur', e => { const v = num(e.target); if (!isNaN(v)) e.target.value = v.toLocaleString('en-US', { maximumFractionDigits: 2 }); });
+  }
+  $('ttStatus').addEventListener('change', paint);
+  paint();
+})();
+</script>
+
+<h2>1. TT 금액은 무엇인가요</h2>
+<p>TT에는 연방 공정근로기준법(FLSA)에 따라 평소 시급에 더해 주는 «절반»만 들어갑니다. 그래서 실제로 받은 초과근무 수당보다 훨씬 작아 보입니다.</p>
+<div class="ex-box">
+<p><strong>시급 $30, 한 해 초과근무 400시간, 1.5배로 받은 경우</strong></p>
+<ul>
+<li>초과근무로 받은 돈: 400 × $45 = $18,000</li>
+<li>TT 금액: 400 × $15 = <strong>$6,000</strong></li>
+</ul>
+</div>
+<p>회사가 2배를 줘도 TT는 늘지 않습니다. 같은 시간에 $60를 받았더라도 연방법이 정한 $15만 인정되어 TT는 그대로 $6,000입니다. 하루 8시간을 넘겨 일한 수당처럼 주법이나 노조 계약, 회사 규정에만 근거한 수당은 연방법에서도 주라고 한 만큼만 들어갑니다.</p>
+
+<h2>2. 공제액은 이렇게 계산합니다</h2>
+<p>세금 신고서 Form 1040에 붙이는 <strong>Schedule 1-A의 Part III</strong>에 적습니다. 표준공제를 받는 사람도, 항목별 공제를 받는 사람도 쓸 수 있습니다.</p>
+<table>
+<tr><th></th><th>독신·세대주</th><th>부부 공동 신고</th></tr>
+<tr><td>최대 공제액</td><td>$12,500</td><td>$25,000</td></tr>
+<tr><td>줄어들기 시작하는 소득</td><td>$150,000</td><td>$300,000</td></tr>
+<tr><td>공제가 0이 되는 소득</td><td>$275,000</td><td>$550,000</td></tr>
+</table>
+<p>표의 소득은 수정 조정 총소득(MAGI)입니다. 기준을 넘은 금액이 $1,000 찰 때마다 공제가 $100씩 줄어듭니다. 마지막 줄은 최대 공제액에서 시작할 때의 소득입니다. TT가 적으면 더 낮은 소득에서 0이 됩니다.</p>
+<div class="ex-box">
+<p><strong>독신, TT $30,000, MAGI $162,700인 경우</strong></p>
+<ul>
+<li>한도: $12,500</li>
+<li>기준을 넘은 금액: 162,700 − 150,000 = $12,700 → $1,000가 12번 참</li>
+<li>줄어드는 금액: 12 × $100 = $1,200</li>
+<li>공제액: 12,500 − 1,200 = <strong>$11,300</strong></li>
+</ul>
+</div>
+<p>회사는 공제 한도와 상관없이 $30,000를 모두 W-2에 적어야 합니다. 신고서에도 TT 금액을 그대로 옮겨 적으면 됩니다. 한도는 그다음 줄에서 적용됩니다.</p>
+
+<h2>3. 세금은 얼마나 줄어들까요</h2>
+<p>공제는 세금을 매기는 소득을 줄여 줍니다. 그래서 아끼는 돈은 내 세율에 따라 다릅니다. 앞의 예에서 독신이고 연봉이 $80,400, TT가 $6,000라면 그 $6,000에는 22% 세율이 붙습니다. 공제를 받으면 <strong>$1,320</strong>를 아낍니다. 12% 구간이라면 같은 $6,000로 $720를 아낍니다. 내 세율을 모르겠다면 <a href="./us-federal-tax-brackets-2026">연방 소득세 구간 읽는 법</a>을 보세요.</p>
+<p>사회보장세와 메디케어세는 초과근무 수당에서도 그대로 빠집니다. 주 소득세는 주마다 규정이 다르니 따로 확인해야 합니다. 1번 칸 금액에서 TT를 직접 빼지는 마세요. 초과근무 수당도 급여에 들어가고 공제는 Schedule 1-A에서 받습니다.</p>
+
+<h2>4. TT가 없거나 금액이 이상하다면</h2>
+<p>2025년분은 회사가 이 금액을 따로 적지 않아도 됐습니다. <strong>2026년분부터는 다릅니다.</strong> 초과근무 수당을 더 많이 받았더라도 W-2의 TT에 적힌 금액까지만 공제받을 수 있습니다.</p>
+<ul>
+<li><strong>빠졌거나 적게 적혔을 때:</strong> 회사에 고친 서류인 <strong>W-2c</strong>를 달라고 하세요. 초과근무 시간과 시급이 나온 급여 명세서를 함께 보여 주면 좋습니다.</li>
+<li><strong>많이 적혔을 때:</strong> 실제로 받은 공제 대상 금액만 쓰고 W-2c를 요청하세요.</li>
+<li><strong>대상이 아닐 때:</strong> 월급제 관리자나 전문직처럼 연방법의 초과근무 규정을 적용받지 않는 사람은 TT가 없는 것이 맞습니다.</li>
+</ul>
+<p>회사는 보통 <strong>2027년 2월 1일</strong>까지 2026년분 W-2를 줘야 합니다. 받으면 12번 칸부터 확인하세요. 그래야 신고 전에 고칠 시간이 있습니다.</p>
+
+<h2>5. 공제를 받을 수 없는 사람</h2>
+<ul>
+<li>따로 신고하는 부부. 결혼했다면 공동으로 신고해야 합니다.</li>
+<li>유효한 사회보장번호(SSN)가 없는 사람. 공동 신고라면 초과근무를 한 배우자에게 번호가 있어야 합니다.</li>
+</ul>
+<p>이 공제는 2025년분부터 2028년분까지 받을 수 있습니다.</p>
+
+<h2>6. 급여를 받을 때 미리 반영하려면</h2>
+<p>Form W-4를 바꾸지 않으면 회사는 초과근무 수당에서도 세금을 그대로 뗍니다. 올해도 초과근무를 꾸준히 할 것 같다면 W-4의 4(b)단계 공제 계산표에 미리 넣을 수 있습니다. 평소 실수령액은 <a href="../tools/us-paycheck">미국 연봉 실수령액 계산기</a>에서 볼 수 있습니다.</p>
+
+<h2>7. 계산기가 쓰는 기준</h2>
+<p>2026년 연방 세율과 표준공제를 쓰고 입력한 급여를 유일한 소득으로 봅니다. 65세 이상 추가 공제, Schedule 1-A의 다른 공제, 세액공제, 주 세금은 넣지 않았습니다. 다른 소득이나 세액공제가 있으면 결과가 달라집니다.</p>
+<p>출처: <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" rel="noopener" target="_blank">IRS FS-2026-13, 초과근무 공제 질문과 답</a>, <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener" target="_blank">IRS 2026 Schedule 1-A</a>, <a href="https://www.irs.gov/instructions/iw2w3" rel="noopener" target="_blank">IRS 2026년 W-2·W-3 작성 안내서</a>, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener" target="_blank">IRS Rev. Proc. 2025-32(2026년 세율 구간)</a></p>
+<div class="ex-note">이 글은 일반적인 정보를 정리한 참고 자료이며 세무·법률·급여 자문이 아닙니다. 개인 상황에 따라 달라지므로 정확한 내용은 공식 기관의 안내나 전문가를 통해 확인하세요.</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width: var(--container-max); margin: 24px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); line-height: 1.8;">
+      캔두코리아 (CANDO KOREA) | 대표: 조윤서 | 사업자등록번호: 885-32-01361 | 통신판매업신고: 제 2023-성남분당A-0874 호<br>
+      사업장 소재지: 경기도 성남시 분당구 대왕판교로645번길 12, 7층 44호(삼평동, 경기창조경제혁신센터) | 전화: 010-8186-0010 | 이메일: hello@mazastudio.kr
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MAZA US Tools by 캔두코리아. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="../about">About</a>
+        <a href="../contact">Contact</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
