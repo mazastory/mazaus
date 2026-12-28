@@ -95,7 +95,7 @@
     }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
     .form-input, .form-select, .form-textarea {
       background: rgba(255, 255, 255, 0.04);
@@ -194,6 +194,10 @@
     .print-header { display: none; }
     @media (max-width: 768px) {
       .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media screen and (max-width: 480px) {
+      .card-box { padding: 24px 20px; }
+      .card-box > .no-print, .btn-row { flex-wrap: wrap; gap: 12px; }
     }
   </style>
 </head>

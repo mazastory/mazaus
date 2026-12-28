@@ -64,6 +64,18 @@
     .doc-box a { color: #93c5fd; text-decoration: underline; }
     .doc-box .ex-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 18px; margin: 12px 0 16px; }
     .doc-box .ex-note { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.35); color: #fde68a; border-radius: 12px; padding: 12px 16px; margin: 20px 0 0; font-size: 13.5px; line-height: 1.7; }
+    @media (max-width: 680px) {
+      .doc-box { padding: 28px 20px; }
+      .doc-box th, .doc-box td { padding: 8px 6px; font-size: 13px; }
+    }
+    @media (max-width: 560px) {
+      .doc-box table { font-size: 12px; }
+      .doc-box th, .doc-box td { padding: 8px 3px; font-size: 12px; }
+      .doc-box th { font-size: 11px; letter-spacing: -0.02em; }
+    }
+    @media (max-width: 359px) {
+      .doc-box th, .doc-box td { overflow-wrap: anywhere; }
+    }
     .doc-box .lead-meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 18px; }
   </style>
 </head>

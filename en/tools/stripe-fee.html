@@ -117,7 +117,7 @@
       color: #fff;
     }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .form-group label { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
     .form-input, .form-select {
       height: 48px;
@@ -131,6 +131,7 @@
       font-family: inherit;
       outline: none;
     }
+    .form-input, .form-select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
     .form-select option { background: #111827; color: #fff; }
 
     .result-hero {
@@ -168,6 +169,15 @@
       .form-grid-2 { grid-template-columns: 1fr; }
       .bd-grid { grid-template-columns: 1fr; }
       .reverse-box { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .card-box { padding: 24px 20px; }
+      .card-box table { font-size: 12px !important; }
+      .card-box th, .card-box td { padding: 8px 3px !important; }
+      .card-box th { font-size: 11px; letter-spacing: -0.02em; }
+    }
+    @media (max-width: 359px) {
+      .card-box th, .card-box td { overflow-wrap: anywhere; }
     }
   </style>
 </head>
