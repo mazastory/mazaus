@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JG50NZJBT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2JG50NZJBT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미국 모기지 이자 이해하기: 상환 방식, 금리, 기간, 추가 상환 | MAZA US Tools</title>
+  <meta name="description" content="미국 고정 금리 모기지의 이자가 어떻게 계산되는지, 초기에 이자가 많은 이유, 금리·기간·원금 추가 상환에 따라 이자 합계가 얼마나 달라지는지 예시로 정리했습니다.">
+  <link rel="canonical" href="https://mazaus.com/guides/mortgage-interest-explained">
+  <link rel="alternate" hreflang="ko" href="https://mazaus.com/guides/mortgage-interest-explained">
+  <link rel="alternate" hreflang="en" href="https://mazaus.com/en/guides/mortgage-interest-explained">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8780016535760164" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/gnb.css">
+
+  <style>
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .doc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      line-height: 1.8;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .doc-box h1 { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 20px; }
+    .doc-box h2 { font-size: 18px; font-weight: 800; color: #93c5fd; margin: 28px 0 10px; }
+    .doc-box p { margin-bottom: 12px; }
+    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .eco-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+    .eco-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .eco-card h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .eco-card p { font-size: 12.5px; color: var(--text-tertiary); margin: 0; }
+
+    .doc-box table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 16px; }
+    .doc-box th, .doc-box td { border: 1px solid var(--border-subtle); padding: 8px 10px; text-align: left; }
+    .doc-box th { color: #fff; background: rgba(255,255,255,0.04); }
+    .doc-box ul, .doc-box ol { padding-left: 22px; margin: 0 0 12px; }
+    .doc-box li { margin-bottom: 6px; }
+    .doc-box a { color: #93c5fd; text-decoration: underline; }
+    .doc-box .ex-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 18px; margin: 12px 0 16px; }
+    .doc-box .ex-note { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.35); color: #fde68a; border-radius: 12px; padding: 12px 16px; margin: 20px 0 0; font-size: 13.5px; line-height: 1.7; }
+    @media (max-width: 680px) {
+      .doc-box { padding: 28px 20px; }
+      .doc-box th, .doc-box td { padding: 8px 6px; font-size: 13px; }
+      .doc-box td:first-child { word-break: keep-all; }
+    }
+    .doc-box .lead-meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ═══════ UNIFIED SINGLE GNB ═══════ -->
+  <nav class="gnb" role="navigation" aria-label="메인 네비게이션">
+    <a href="../" class="gnb-brand" aria-label="MAZA US Tools 홈">
+      <div class="gnb-logo-symbol">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="gnb-logo-row">
+        <span class="gnb-logo-text">
+          <span style="color:#fff;">MAZA</span> <span class="text-gradient-blue">US</span>
+        </span>
+        <span class="gnb-ko-tag">Tools</span>
+      </div>
+    </a>
+
+    <div class="gnb-links">
+      <a href="../" class="gnb-link">
+        <i data-lucide="shopping-cart"></i>
+        <span>아마존 FBA</span>
+      </a>
+      <a href="../tools/us-paycheck" class="gnb-link">
+        <i data-lucide="dollar-sign"></i>
+        <span>미국 연봉 계산기</span>
+      </a>
+      <a href="../tools/stripe-fee" class="gnb-link">
+        <i data-lucide="credit-card"></i>
+        <span>스트라이프 수수료</span>
+      </a>
+      <a href="../tools/unit-converter" class="gnb-link">
+        <i data-lucide="ruler"></i>
+        <span>단위·사이즈 변환</span>
+      </a>
+      <a href="../tools/invoice-generator" class="gnb-link">
+        <i data-lucide="file-text"></i>
+        <span>영문 인보이스</span>
+      </a>
+      <a href="../tools/mortgage" class="gnb-link">
+        <i data-lucide="home"></i>
+        <span>모기지 계산기</span>
+      </a>
+    </div>
+
+    <div class="gnb-right">
+      <a href="../en/guides/mortgage-interest-explained" class="lang-toggle-btn" title="Switch to English">
+        <span>🇺🇸 English</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <article class="doc-box">
+      <h1>미국 모기지 이자 이해하기: 상환 방식, 금리, 기간, 추가 상환</h1>
+      <div class="lead-meta">최종 업데이트: 2026년 12월 28일</div>
+
+<p>$400,000를 7.25% 금리로 30년 동안 빌리면 모두 약 $982,000를 갚게 됩니다. 그중 절반이 넘는 돈이 이자입니다. 이 글에서는 이자가 어떻게 계산되는지, 해가 가면서 이자와 원금의 몫이 어떻게 달라지는지, 이자를 줄이려면 무엇을 바꿔야 하는지 숫자로 살펴봅니다.</p>
+
+<h2>1. 이자는 남은 빚에 붙습니다</h2>
+<p>은행은 매달 남은 빚에 연 금리의 12분의 1을 곱해 이자를 매깁니다. 고정 금리 대출은 한 달 납부액이 늘 같으므로 이자를 내고 남은 돈이 원금을 갚는 데 들어갑니다.</p>
+<div class="ex-box">
+<p><strong>$400,000, 금리 7.25%, 30년의 첫 달</strong></p>
+<ul>
+<li>이자: 400,000 × 7.25% ÷ 12 = $2,416.67</li>
+<li>한 달 납부액: $2,728.71</li>
+<li>원금: 2,728.71 − 2,416.67 = <strong>$312.04</strong></li>
+</ul>
+</div>
+<p>다음 달 이자는 $399,687.96에 붙습니다. 이자가 조금 줄고 그만큼 원금을 더 갚습니다. 빚이 0이 될 때까지 이렇게 갚아 나가는 것을 <strong>분할 상환(amortization)</strong>이라고 합니다.</p>
+
+<h2>2. 30년 동안 이자와 원금은 이렇게 바뀝니다</h2>
+<table>
+<tr><th>해</th><th>그해 낸 이자</th><th>그해 갚은 원금</th><th>연말에 남은 빚</th></tr>
+<tr><td>1년째</td><td>$28,873</td><td>$3,871</td><td>$396,129</td></tr>
+<tr><td>5년째</td><td>$27,575</td><td>$5,169</td><td>$377,515</td></tr>
+<tr><td>10년째</td><td>$25,325</td><td>$7,420</td><td>$345,241</td></tr>
+<tr><td>20년째</td><td>$17,458</td><td>$15,287</td><td>$232,426</td></tr>
+<tr><td>30년째</td><td>$1,250</td><td>$31,494</td><td>$0</td></tr>
+</table>
+<p>이 예시에서는 21년째가 되어서야 원금이 이자보다 많아지고 빚은 22년째에 절반으로 줄어듭니다. 10년 뒤에 집을 판다면 그때까지 약 $327,000를 냈는데도 빚이 약 $345,000 남아 있습니다.</p>
+
+<h2>3. 금리와 기간에 따라 이자가 얼마나 달라질까요</h2>
+<table>
+<tr><th>$400,000 대출</th><th>한 달 납부액</th><th>이자 합계</th></tr>
+<tr><td>30년, 6.75%</td><td>$2,594</td><td>$533,981</td></tr>
+<tr><td>30년, 7.25%</td><td>$2,729</td><td>$582,334</td></tr>
+<tr><td>30년, 7.75%</td><td>$2,866</td><td>$631,634</td></tr>
+<tr><td>20년, 7.25%</td><td>$3,162</td><td>$358,761</td></tr>
+<tr><td>15년, 7.25%</td><td>$3,651</td><td>$257,261</td></tr>
+</table>
+<p>금리가 0.5%포인트 움직이면 30년 이자는 $50,000 안팎으로 달라집니다. 기간을 15년으로 줄이면 이자가 약 $325,000 줄지만 한 달에 $923를 더 내야 합니다. 표에서는 기간이 달라도 금리를 똑같이 넣었습니다. 실제로는 기간이 짧은 대출의 금리가 다른 경우가 많으니 받은 견적끼리 비교해 보세요.</p>
+<p>사려는 집의 가격과 다운페이, 금리로 계산해 보려면 <a href="../tools/mortgage">미국 모기지 계산기</a>를 쓰세요.</p>
+
+<h2>4. 원금을 조금씩 더 갚으면</h2>
+<p>원금을 더 갚으면 빚이 줄고 그다음 달부터는 줄어든 빚에 이자가 붙습니다. 일찍 시작할수록 이자를 아끼는 달이 많아집니다.</p>
+<table>
+<tr><th>매달 더 내는 돈</th><th>다 갚는 때</th><th>아끼는 이자</th></tr>
+<tr><td>첫 달부터 $100</td><td>26년 8개월</td><td>$77,644</td></tr>
+<tr><td>첫 달부터 $200</td><td>24년 2개월</td><td>$134,415</td></tr>
+<tr><td>11년째부터 $200</td><td>27년 3개월</td><td>$49,308</td></tr>
+</table>
+<p>더 내기 전에 대출 관리 회사(servicer)에 추가 금액을 원금에 넣어 달라고 말해 두세요. 대출 서류에 <strong>조기 상환 수수료(prepayment penalty)</strong>가 있는지도 확인해야 합니다. 미국 소비자금융보호국(CFPB) 설명을 보면 이 수수료는 보통 처음 3년이나 5년 안에 대출을 모두 갚을 때 붙습니다. 원금을 조금씩 더 갚는 정도로는 대개 붙지 않습니다.</p>
+
+<h2>5. 금리와 APR은 다른 숫자입니다</h2>
+<p>금리는 돈을 빌리는 데 드는 한 해 비용입니다. 원금과 이자를 합친 한 달 납부액은 이 숫자로 정해집니다. <strong>APR</strong>에는 포인트와 중개 수수료 같은 대출 비용도 들어가서 보통 금리보다 높습니다. 납부액을 계산할 때는 금리를 넣고 같은 종류의 대출끼리 견적을 비교할 때는 APR을 보세요.</p>
+
+<h2>6. 모기지 이자는 세금에서 공제받을 수 있습니다</h2>
+<p>2017년 12월 15일 뒤에 받은 대출이라면 집 대출 <strong>$750,000</strong>까지의 이자를 공제받을 수 있습니다(부부가 따로 신고하면 $375,000). 다만 항목별 공제(itemized deduction)를 골라야 하므로 그 합계가 표준공제보다 클 때 도움이 됩니다.</p>
+<p>앞의 예시에서 첫해 이자는 $28,873입니다. 2026년 표준공제는 단독 신고 $16,100, 부부 합산 신고 $32,200입니다. 단독 신고라면 이자만으로도 항목별 공제가 유리합니다. 부부 합산이라면 주·지방세나 기부금 같은 다른 공제가 더 있어야 표준공제를 넘습니다. 공제가 과세 소득을 어떻게 줄이는지는 <a href="./us-federal-tax-brackets-2026">연방 소득세 구간 글</a>에서 설명합니다.</p>
+
+<h2>7. 이 예시에 넣지 않은 것</h2>
+<p>모든 숫자는 고정 금리 대출의 원금과 이자만 계산한 값입니다. 재산세, 집 보험료, 대출 보험료(PMI), 관리비(HOA), 클로징 비용은 따로 듭니다. 금리 7.25%는 프레디맥(Freddie Mac)이 2026년 12월 24일에 발표한 30년 고정 평균 7.21%에 가깝게 잡은 값입니다. 은행은 매달 센트 단위로 반올림하므로 실제 명세서와 조금 다를 수 있습니다.</p>
+<p>출처: <a href="https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/" rel="noopener" target="_blank">CFPB 모기지 상환 설명</a>, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/" rel="noopener" target="_blank">CFPB 조기 상환 수수료</a>, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" rel="noopener" target="_blank">CFPB 금리와 APR</a>, <a href="https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf" rel="noopener" target="_blank">IRS 2026년 Schedule A 안내서(초안)</a>, <a href="https://www.freddiemac.com/pmms" rel="noopener" target="_blank">프레디맥 금리 조사</a></p>
+<div class="ex-note">이 글은 일반적인 정보를 정리한 참고 자료이며 세무·법률·대출 자문이 아닙니다. 개인 상황에 따라 달라지므로 정확한 내용은 공식 기관의 안내나 전문가를 통해 확인하세요.</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width: var(--container-max); margin: 24px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); line-height: 1.8;">
+      캔두코리아 (CANDO KOREA) | 대표: 조윤서 | 사업자등록번호: 885-32-01361 | 통신판매업신고: 제 2023-성남분당A-0874 호<br>
+      사업장 소재지: 경기도 성남시 분당구 대왕판교로645번길 12, 7층 44호(삼평동, 경기창조경제혁신센터) | 전화: 010-8186-0010 | 이메일: hello@mazastudio.kr
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MAZA US Tools by 캔두코리아. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="../about">About</a>
+        <a href="../contact">Contact</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

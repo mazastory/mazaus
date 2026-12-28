@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JG50NZJBT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2JG50NZJBT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Mortgage Interest Works: Amortization, Rate, Term, and Extra Payments | MAZA US Tools</title>
+  <meta name="description" content="How interest on a US fixed-rate mortgage is calculated, why early payments are mostly interest, and what the rate, the term and extra principal payments do to the total, with worked examples.">
+  <link rel="canonical" href="https://mazaus.com/en/guides/mortgage-interest-explained">
+  <link rel="alternate" hreflang="ko" href="https://mazaus.com/guides/mortgage-interest-explained">
+  <link rel="alternate" hreflang="en" href="https://mazaus.com/en/guides/mortgage-interest-explained">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8780016535760164" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/gnb.css">
+
+  <style>
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .doc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      line-height: 1.8;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .doc-box h1 { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 20px; }
+    .doc-box h2 { font-size: 18px; font-weight: 800; color: #93c5fd; margin: 28px 0 10px; }
+    .doc-box p { margin-bottom: 12px; }
+    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .eco-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+    .eco-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .eco-card h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .eco-card p { font-size: 12.5px; color: var(--text-tertiary); margin: 0; }
+
+    .doc-box table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 16px; }
+    .doc-box th, .doc-box td { border: 1px solid var(--border-subtle); padding: 8px 10px; text-align: left; }
+    .doc-box th { color: #fff; background: rgba(255,255,255,0.04); }
+    .doc-box ul, .doc-box ol { padding-left: 22px; margin: 0 0 12px; }
+    .doc-box li { margin-bottom: 6px; }
+    .doc-box a { color: #93c5fd; text-decoration: underline; }
+    .doc-box .ex-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 18px; margin: 12px 0 16px; }
+    .doc-box .ex-note { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.35); color: #fde68a; border-radius: 12px; padding: 12px 16px; margin: 20px 0 0; font-size: 13.5px; line-height: 1.7; }
+    @media (max-width: 680px) {
+      .doc-box { padding: 28px 20px; }
+      .doc-box th, .doc-box td { padding: 8px 6px; font-size: 13px; }
+      .doc-box td:first-child { word-break: keep-all; }
+    }
+    .doc-box .lead-meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ═══════ UNIFIED SINGLE GNB ═══════ -->
+  <nav class="gnb" role="navigation" aria-label="Main Navigation">
+    <a href="../" class="gnb-brand" aria-label="MAZA US Tools Home">
+      <div class="gnb-logo-symbol">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="gnb-logo-row">
+        <span class="gnb-logo-text"><span style="color:#fff;">MAZA</span> <span class="text-gradient-blue">US</span></span>
+        <span class="gnb-ko-tag">Tools</span>
+      </div>
+    </a>
+
+    <div class="gnb-links">
+      <a href="../" class="gnb-link">
+        <i data-lucide="shopping-cart"></i>
+        <span>Amazon FBA</span>
+      </a>
+      <a href="../tools/us-paycheck" class="gnb-link">
+        <i data-lucide="dollar-sign"></i>
+        <span>US Paycheck</span>
+      </a>
+      <a href="../tools/stripe-fee" class="gnb-link">
+        <i data-lucide="credit-card"></i>
+        <span>Stripe Fee</span>
+      </a>
+      <a href="../tools/unit-converter" class="gnb-link">
+        <i data-lucide="ruler"></i>
+        <span>Unit Converter</span>
+      </a>
+      <a href="../tools/invoice-generator" class="gnb-link">
+        <i data-lucide="file-text"></i>
+        <span>Invoice</span>
+      </a>
+      <a href="../tools/mortgage" class="gnb-link">
+        <i data-lucide="home"></i>
+        <span>Mortgage</span>
+      </a>
+    </div>
+
+    <div class="gnb-right">
+      <a href="../../guides/mortgage-interest-explained" class="lang-toggle-btn" title="한국어로 전환">
+        <span>🇰🇷 한국어</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <article class="doc-box">
+      <h1>How Mortgage Interest Works: Amortization, Rate, Term, and Extra Payments</h1>
+      <div class="lead-meta">Last updated: December 28, 2026</div>
+
+<p>Borrow $400,000 at 7.25% for 30 years and you pay back about $982,000. More than half of that is interest. This article shows where the number comes from, how the split between interest and principal changes over the years, and what brings the total down.</p>
+
+<h2>1. Interest is charged on what you still owe</h2>
+<p>Each month the lender multiplies your remaining balance by one-twelfth of the annual rate. On a fixed-rate loan your payment stays the same, so whatever is left after interest goes to principal.</p>
+<div class="ex-box">
+<p><strong>First payment on $400,000 at 7.25%, 30 years</strong></p>
+<ul>
+<li>Interest: 400,000 × 7.25% ÷ 12 = $2,416.67</li>
+<li>Monthly payment: $2,728.71</li>
+<li>Principal: 2,728.71 − 2,416.67 = <strong>$312.04</strong></li>
+</ul>
+</div>
+<p>The next month's interest is figured on $399,687.96, so it is slightly lower and slightly more goes to principal. Repeating this until the balance reaches zero is called <strong>amortization</strong>.</p>
+
+<h2>2. How the split changes over 30 years</h2>
+<table>
+<tr><th>Year</th><th>Interest paid</th><th>Principal paid</th><th>Balance at year end</th></tr>
+<tr><td>1</td><td>$28,873</td><td>$3,871</td><td>$396,129</td></tr>
+<tr><td>5</td><td>$27,575</td><td>$5,169</td><td>$377,515</td></tr>
+<tr><td>10</td><td>$25,325</td><td>$7,420</td><td>$345,241</td></tr>
+<tr><td>20</td><td>$17,458</td><td>$15,287</td><td>$232,426</td></tr>
+<tr><td>30</td><td>$1,250</td><td>$31,494</td><td>$0</td></tr>
+</table>
+<p>In this example, principal does not overtake interest until year 21, and the balance does not fall to half until year 22. If you sell after 10 years, you will have paid about $327,000 and still owe about $345,000.</p>
+
+<h2>3. What the rate and the term do to the total</h2>
+<table>
+<tr><th>$400,000 loan</th><th>Monthly payment</th><th>Total interest</th></tr>
+<tr><td>30 years at 6.75%</td><td>$2,594</td><td>$533,981</td></tr>
+<tr><td>30 years at 7.25%</td><td>$2,729</td><td>$582,334</td></tr>
+<tr><td>30 years at 7.75%</td><td>$2,866</td><td>$631,634</td></tr>
+<tr><td>20 years at 7.25%</td><td>$3,162</td><td>$358,761</td></tr>
+<tr><td>15 years at 7.25%</td><td>$3,651</td><td>$257,261</td></tr>
+</table>
+<p>Half a point on the rate moves the 30-year total by roughly $50,000. Cutting the term to 15 years takes off about $325,000, but the payment is $923 a month higher. The table uses the same rate for every term. Lenders often quote a different rate for a shorter loan, so compare real quotes.</p>
+<p>To try your own price, down payment and rate, use the <a href="../tools/mortgage">mortgage calculator</a>.</p>
+
+<h2>4. Paying extra toward principal</h2>
+<p>An extra payment that goes to principal lowers the balance, and every later month's interest is charged on that smaller balance. Starting early matters because the saving has more months to build.</p>
+<table>
+<tr><th>Extra each month</th><th>Paid off in</th><th>Interest saved</th></tr>
+<tr><td>$100 from month 1</td><td>26 years 8 months</td><td>$77,644</td></tr>
+<tr><td>$200 from month 1</td><td>24 years 2 months</td><td>$134,415</td></tr>
+<tr><td>$200 from year 11</td><td>27 years 3 months</td><td>$49,308</td></tr>
+</table>
+<p>Before you start, ask the servicer to apply the extra amount to principal, and check your loan documents for a <strong>prepayment penalty</strong>. According to the Consumer Financial Protection Bureau (CFPB), these penalties usually apply when you pay off the whole loan within the first three or five years. Small extra payments do not normally trigger one.</p>
+
+<h2>5. Interest rate and APR are different numbers</h2>
+<p>The interest rate is the yearly cost of borrowing the money, and it sets your principal and interest payment. The <strong>APR</strong> also counts points, broker fees and certain other loan charges, so it is usually higher. Put the interest rate into a payment calculator. Use the APR to compare offers for the same type of loan.</p>
+
+<h2>6. Deducting mortgage interest on your taxes</h2>
+<p>For loans taken out after December 15, 2017, the IRS lets you deduct interest on up to <strong>$750,000</strong> of qualifying home debt ($375,000 if married filing separately). You have to itemize to use it, so it helps only if your itemized deductions add up to more than your standard deduction.</p>
+<p>First-year interest in our example is $28,873. The 2026 standard deduction is $16,100 for a single filer and $32,200 for a married couple filing jointly. The interest alone is enough for the single filer to come out ahead by itemizing. The couple would need other deductions, such as state and local taxes or charitable gifts. See <a href="./us-federal-tax-brackets-2026">our federal bracket article</a> for how deductions affect taxable income.</p>
+
+<h2>7. What these examples leave out</h2>
+<p>All figures cover principal and interest on a fixed-rate loan. Property tax, homeowners insurance, mortgage insurance, HOA dues and closing costs come on top. We used 7.25% because it is close to the 7.21% average for 30-year fixed loans that Freddie Mac reported on December 24, 2026. Lenders round each payment to the cent, so your statement may differ slightly.</p>
+<p>Sources: <a href="https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/" rel="noopener" target="_blank">CFPB, paying down a mortgage</a>, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/" rel="noopener" target="_blank">CFPB, prepayment penalties</a>, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" rel="noopener" target="_blank">CFPB, interest rate and APR</a>, <a href="https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf" rel="noopener" target="_blank">IRS, 2026 Instructions for Schedule A (draft)</a>, <a href="https://www.freddiemac.com/pmms" rel="noopener" target="_blank">Freddie Mac PMMS</a></p>
+<div class="ex-note">This article is general information, not tax, legal or lending advice. Your situation may differ, so check official guidance or a qualified professional.</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width: var(--container-max); margin: 24px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); line-height: 1.8;">
+      CANDO KOREA | CEO: Yoonseo Cho | Business Reg: 885-32-01361 | E-Commerce License: 2023-Seongnam Bundang-0874<br>
+      Address: 7F #44, 12, Daewangpangyo-ro 645beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea | Tel: +82-10-8186-0010 | Email: hello@mazastudio.kr
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MAZA US Tools by CANDO KOREA. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="../about">About</a>
+        <a href="../contact">Contact</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
