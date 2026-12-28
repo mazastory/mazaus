@@ -12,9 +12,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>미국 주별 연봉 실수령액 계산기  | MAZA US Tools</title>
-  <meta name="description" content="미국 연봉(Annual Salary)을 입력하면 2026년 연방 소득세(Federal), 사회보장/메디케어(FICA 7.65%), 주별 소득세(State Tax)를 공제한 월·연간 세후 실수령액(Take-Home Pay)을 계산합니다.">
-  <meta name="keywords" content="미국 연봉 실수령액, 미국 세금 계산기, US paycheck calculator, 캘리포니아 세금 계산기, 텍사스 소득세, 미국 취업 연봉, FICA 세금">
+  <title>2027년 미국 월급, 얼마나 달라질까? 연봉 실수령액 계산기 | MAZA US Tools</title>
+  <meta name="description" content="미국 연봉을 넣으면 2027년 실수령액을 2026년과 나란히 보여 줍니다. 2027년 연방 세율 구간과 사회보장세 한도 $192,300, 16개 주의 소득세를 반영했습니다.">
+  <meta name="keywords" content="2027년 미국 월급, 미국 연봉 실수령액, 2027 미국 세금, 미국 세금 계산기, 캘리포니아 세금 계산기, 텍사스 소득세, FICA 세금">
 
   <!-- Hreflang -->
   <link rel="canonical" href="https://mazaus.com/tools/us-paycheck">
@@ -24,8 +24,8 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MAZA US Tools">
-  <meta property="og:title" content="미국 주별 연봉 실수령액 계산기 | MAZA US">
-  <meta property="og:description" content="2026 연방 소득세, FICA, 주 소득세 공제 후 월 실수령액 바로 계산">
+  <meta property="og:title" content="2027년 미국 월급, 얼마나 달라질까?">
+  <meta property="og:description" content="연봉은 그대로인데 세금 기준이 바뀝니다. 16개 주의 2026년과 2027년 실수령액을 비교해 보세요.">
   <meta property="og:url" content="https://mazaus.com/tools/us-paycheck">
   <meta property="og:locale" content="ko_KR">
 
@@ -51,6 +51,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {"@type": "Question", "name": "2027년에는 미국 월급 실수령액이 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "연봉이 그대로라면 단독 신고자 대부분은 조금 더 받습니다. 표준공제와 세율 구간이 올랐기 때문입니다. 주 소득세가 없는 주에서 연봉 $100,000이면 1년에 약 $280 늘어납니다. 연봉이 약 $190,400~$219,400이면 사회보장세를 매기는 한도가 $192,300으로 올라 조금 줄 수 있습니다."}},
       {
         "@type": "Question",
         "name": "미국에서 주 소득세(State Income Tax)가 없는 주는 어디인가요?",
@@ -122,15 +123,28 @@
     .res-label { font-size: 13px; font-weight: 700; color: #6ee7b7; margin-bottom: 6px; }
     .res-amount { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 900; color: #fff; }
 
-    .bd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    .bd-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; text-align: center; }
-    .bd-card .t { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
-    .bd-card .v { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; color: #f87171; }
+    h1, .res-more { word-break: keep-all; }
+    .result-hero { padding: 24px 16px; }
+    .res-more { font-size: 15px; font-weight: 700; color: #6ee7b7; margin-top: 4px; }
+    .res-more.less { color: #fca5a5; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .cmp th, .cmp td { padding: 11px 8px; text-align: right; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); font-weight: 500; }
+    .cmp th:first-child { text-align: left; padding-left: 0; }
+    .cmp th:last-child, .cmp td:last-child { padding-right: 0; }
+    .cmp thead th { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .cmp td:nth-child(3) { color: #fff; font-weight: 700; }
+    .state-note { min-height: 1.6em; margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #fde68a; }
 
     @media (max-width: 680px) {
       .form-grid-2 { grid-template-columns: 1fr; }
-      .bd-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 480px) {
+      .page-wrap { padding: 24px 14px 48px; }
+      .card-box { padding: 24px 16px; }
+      .cmp { font-size: 13px; }
+      .cmp th, .cmp td { padding: 10px 4px; }
+    }
+    @media (max-width: 359px) { .cmp { font-size: 11.5px; } .cmp thead th { font-size: 12px; } }
   </style>
 </head>
 <body>
@@ -189,10 +203,10 @@
   <main class="page-wrap">
     <div class="card-box">
       <h1 style="font-family:'Montserrat', sans-serif; font-size:28px; font-weight:900; margin-bottom:8px;">
-        미국 주별 연봉 실수령액 계산기
+        2027년 미국 월급, 얼마나 달라질까?
       </h1>
       <p style="font-size:14px; color:var(--text-secondary); margin-bottom:28px;">
-        미국 16개 주의 소득세율과 2026년 연방 소득세(Federal), 사회보장/메디케어(FICA 7.65%)를 반영한 세후 월 실수령액을 계산합니다.
+        연봉이 그대로여도 세금 기준이 바뀌면 받는 돈이 달라집니다. 연봉을 넣고 2026년과 비교해 보세요.
       </p>
 
       <div class="form-grid-2">
@@ -215,38 +229,35 @@
             </optgroup>
             <optgroup label="주요 주 (공제·구간별 세율 적용)">
               <option value="CA">캘리포니아 (California - 구간별 1%~13.3%)</option>
-              <option value="NY">뉴욕 (New York - 구간별 3.9%~10.9%)</option>
+              <option value="NY">뉴욕 (New York - 구간별 3.8%~10.9%)</option>
               <option value="IL">일리노이 (Illinois - 고정 4.95%)</option>
               <option value="GA">조지아 (Georgia - 고정 4.99%)</option>
               <option value="NJ">뉴저지 (New Jersey - 구간별 1.4%~10.75%)</option>
               <option value="MA">매사추세츠 (Massachusetts - 5%, 고소득 +4%)</option>
               <option value="VA">버지니아 (Virginia - 구간별 2%~5.75%)</option>
-              <option value="NC">노스캐롤라이나 (North Carolina - 고정 3.99%)</option>
+              <option value="NC">노스캐롤라이나 (North Carolina - 고정 3.49%, 2026년 3.99%)</option>
             </optgroup>
           </select>
         </div>
       </div>
 
-      <div class="result-hero">
-        <div class="res-label">월 예상 실수령액 (Take-Home Pay / Month)</div>
-        <div class="res-amount" id="monthlyNet">$6,598</div>
-        <div style="font-size:13px; color:var(--text-tertiary); margin-top:6px;">연간 총 실수령액: <strong id="annualNet" style="color:#fff;">$79,180</strong></div>
+      <div class="result-hero" aria-live="polite">
+        <div class="res-label">2027년 월 실수령액</div>
+        <div class="res-amount" id="heroNet">$6,622</div>
+        <div class="res-more" id="heroMore">2026년보다 1년에 $280 더 받습니다</div>
       </div>
 
-      <div class="bd-grid">
-        <div class="bd-card">
-          <div class="t">연방 소득세 (Federal Tax)</div>
-          <div class="v" id="fedTax">-$13,170</div>
-        </div>
-        <div class="bd-card">
-          <div class="t">FICA 세금 (Social Security/Medicare 7.65%)</div>
-          <div class="v" id="ficaTax">-$7,650</div>
-        </div>
-        <div class="bd-card">
-          <div class="t">주 소득세 (State Income Tax)</div>
-          <div class="v" id="stateTax">$0</div>
-        </div>
-      </div>
+      <table class="cmp" aria-label="2026년과 2027년 급여 비교">
+        <thead><tr><th></th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">차이</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">월 실수령액</th><td id="monthly26">$6,598</td><td id="monthly27">$6,622</td><td id="monthlyD">+$24</td></tr>
+          <tr><th scope="row">연 실수령액</th><td id="annual26">$79,180</td><td id="annual27">$79,460</td><td id="annualD">+$280</td></tr>
+          <tr><th scope="row">연방 소득세</th><td id="fed26">$13,170</td><td id="fed27">$12,890</td><td id="fedD">-$280</td></tr>
+          <tr><th scope="row">사회보장·메디케어세</th><td id="fica26">$7,650</td><td id="fica27">$7,650</td><td id="ficaD">$0</td></tr>
+          <tr><th scope="row">주 소득세</th><td id="state26">$0</td><td id="state27">$0</td><td id="stateD">$0</td></tr>
+        </tbody>
+      </table>
+      <p class="state-note" id="stateNote"></p>
     </div>
 
     <!-- 1500+ Words Guide for AdSense Approval -->
@@ -257,61 +268,56 @@
     </div>
 
     <article class="card-box" style="background:rgba(255,255,255,0.02); line-height:1.8;">
-      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">
-        <i data-lucide="book-open" style="width:20px;height:20px;color:#3b82f6;"></i>
-        미국 급여 소득세 체계와 주별 실수령액 비교 분석
-      </h2>
+      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">2027년 월급에서 달라지는 것</h2>
       <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
-        미국에서 취업하거나 현지 지사로 파견될 때, 계약서의 명목 연봉(Gross Salary)과 통장에 실제로 찍히는 실수령액(Take-Home Pay) 사이에는 큰 격차가 존재합니다. 미국의 급여 원천징수는 연방 소득세(Federal Income Tax), 사회보장 및 메디케어(FICA), 그리고 주(State) 및 지방(Local) 소득세의 3단계로 구성됩니다.
+        연봉이 그대로라면 대부분 조금 더 받습니다. 주 소득세가 없는 주에서 연봉 $100,000을 받으면 1년에 약 $280 늘어납니다. 차이는 거의 다음 세 가지에서 생깁니다.
       </p>
 
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">1. 2026 연방 소득세 브래킷 (Federal Brackets)</h3>
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">1. 세금을 매기지 않는 금액이 커집니다</h3>
       <p style="font-size:14px; color:var(--text-secondary);">
-        미국 연방 소득세는 누진세율(Progressive Tax Brackets) 방식을 취합니다. 10%, 12%, 22%, 24%, 32%, 35%, 37% 구간으로 세분화되어 있으며, 독신(Single) 기준 표준공제액(Standard Deduction) $16,100(2026년)을 제외한 과세표준에 대해 구간별 세율이 적용됩니다. 연봉 $100,000 기준 실효 연방세율은 약 13.2%입니다.
+        단독 신고자의 표준공제가 $16,100에서 $16,600으로 오릅니다. 연방 세율 일곱 단계는 그대로인데, 각 단계가 시작되는 소득이 올라 낮은 세율로 계산하는 금액이 조금 늘어납니다.
       </p>
 
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">2. FICA 세금(사회보장 &amp; 메디케어)의 구조</h3>
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">2. 사회보장세를 매기는 한도도 오릅니다</h3>
       <p style="font-size:14px; color:var(--text-secondary);">
-        미국에서 일하는 모든 근로자는 FICA(Federal Insurance Contributions Act) 세금을 의무 납부합니다:
+        사회보장세 6.2%는 정해진 한도까지만 냅니다. 이 한도가 $184,500에서 $192,300으로 올라 세금이 많게는 $484 늘어납니다. 그래서 주 소득세가 없는 주에서 연봉이 약 $190,400~$219,400인 단독 신고자는 2026년보다 적게 받습니다. 연봉 $200,000이면 1년에 $125 줄어듭니다.
       </p>
+
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">3. 주 소득세가 바뀌는 곳도 있습니다</h3>
       <ul style="padding-left:20px; font-size:14px; color:var(--text-secondary);">
-        <li><strong>Social Security Tax (사회보장세):</strong> 급여의 6.2% (2026년 임금 상한선까지 적용)</li>
-        <li><strong>Medicare Tax (메디케어세):</strong> 급여의 1.45% (소득 상한선 없음, 고소득자는 0.9% 추가)</li>
-        <li><strong>합계:</strong> 급여의 총 <strong>7.65%</strong>가 고정 원천징수됩니다.</li>
+        <li><strong>노스캐롤라이나</strong>는 세율을 3.99%에서 3.49%로 내립니다. 연봉 $100,000이면 주 세금이 $436 줄어듭니다.</li>
+        <li><strong>뉴욕</strong>은 낮은 쪽 다섯 단계 세율을 0.1%포인트씩 내립니다. 연봉 $100,000이면 $92 줄어듭니다.</li>
+        <li><strong>캘리포니아</strong>는 세율 구간이 올라갑니다. 연봉 $100,000이면 $144 줄어듭니다.</li>
+        <li><strong>버지니아</strong>는 표준공제가 $9,200으로, <strong>일리노이</strong>는 인적공제가 $3,025로 오릅니다.</li>
       </ul>
-
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">3. 주 소득세(State Tax)가 실수령액에 미치는 결정적 영향</h3>
-      <p style="font-size:14px; color:var(--text-secondary);">
-        동일한 연봉 $150,000을 수령하더라도 거주지에 따라 연간 실수령액이 $13,000 넘게 차이 날 수 있습니다(단독 신고 기준 추정):
+      <p style="font-size:14px; color:var(--text-secondary); margin-top:12px;">
+        그래도 어느 주에 사느냐에 따른 차이가 훨씬 큽니다. 2027년 연봉 $150,000이면 주 소득세가 캘리포니아는 약 $9,560, 뉴욕은 약 $8,150입니다. 텍사스와 플로리다에서는 내지 않습니다.
       </p>
-      <ul style="padding-left:20px; font-size:14px; color:var(--text-secondary);">
-        <li><strong>텍사스·워싱턴·플로리다:</strong> 주 소득세가 없어 연간 실수령액은 약 $113,800입니다.</li>
-        <li><strong>캘리포니아:</strong> 주 소득세 약 $9,700이 빠져 연간 실수령액은 약 $104,100입니다.</li>
-        <li><strong>뉴욕 (NYC 거주자):</strong> 주 소득세 약 $8,300에 뉴욕시 소득세 약 $5,400이 더해져 약 $100,100이 남습니다. 이 계산기에는 뉴욕시 소득세가 들어 있지 않습니다.</li>
-      </ul>
     </article>
   </main>
   <section class="explainer" aria-label="미국 연봉 실수령액 계산기 설명">
-    <h2>미국 연봉 실수령액은 이렇게 추정합니다</h2>
-    <p>이 계산기는 연봉에서 연방 소득세, FICA(사회보장세·메디케어세), 주 소득세를 뺀 대략적인 실수령액을 추정합니다. 정확한 원천징수액이 아니라 <strong>단순한 가정으로 만든 추정치</strong>입니다.</p>
-    <h3>적용한 가정</h3>
+    <h2>실수령액은 이렇게 계산합니다</h2>
+    <p>연봉에서 연방 소득세, 사회보장세와 메디케어세, 주 소득세를 뺍니다. <strong>단순한 가정으로 만든 추정치</strong>라서 실제 월급과는 조금 다를 수 있습니다.</p>
+    <h3>계산에 쓴 숫자</h3>
     <ul>
-      <li>신고 유형은 <strong>단독 신고(Single)</strong>이고, 공제는 2026년 표준공제 <strong>$16,100</strong>만 적용합니다.</li>
-      <li>연방 소득세율은 2026년 구간(10% ~ $12,400, 12% ~ $50,400, 22% ~ $105,700, 24% ~ $201,775, 32% ~ $256,225, 35% ~ $640,600, 37% 초과)을 과세 소득에 구간별로 적용합니다. 출처: IRS Rev. Proc. 2025-32.</li>
-      <li>FICA는 사회보장세 6.2%(2026년 소득 상한 $184,500까지)와 메디케어세 1.45%를 계산하고, 연봉이 $200,000을 넘으면 넘는 부분에 추가 메디케어세 0.9%를 더합니다.</li>
-      <li>주 소득세는 각 주의 단독 신고 기준 <strong>공제를 뺀 뒤 구간별 세율</strong>을 적용합니다. 연봉 $100,000이면 캘리포니아 약 $5,055, 뉴욕 약 $4,860, 뉴저지 약 $4,180입니다.</li>
-      <li>캘리포니아 세율은 고용개발국(EDD)의 2026년 원천징수표에서 거꾸로 계산한 값이라, 급여에서 실제로 떼는 금액은 이보다 조금 많습니다.</li>
+      <li><strong>단독 신고(Single)</strong>에 표준공제만 적용합니다. 표준공제는 2026년 $16,100, 2027년 <strong>$16,600</strong>입니다.</li>
+      <li>2027년 연방 세율은 공제를 뺀 소득에 구간별로 적용합니다. 10%는 $12,800까지, 12%는 $52,025까지, 22%는 $109,125까지, 24%는 $208,325까지, 32%는 $264,550까지, 35%는 $661,375까지이고 그 위는 37%입니다. 출처: <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a>.</li>
+      <li>2026년 연방 세율은 10%가 $12,400까지, 12%가 $50,400까지, 22%가 $105,700까지, 24%가 $201,775까지, 32%가 $256,225까지, 35%가 $640,600까지이고 그 위는 37%입니다. 출처: IRS Rev. Proc. 2025-32.</li>
+      <li>사회보장세 6.2%는 2026년에는 $184,500까지, <a href="https://taxnews.ey.com/news/2026-2209-social-security-taxable-wage-base-to-increase-in-2027" target="_blank" rel="noopener">2027년에는 $192,300까지</a> 냅니다. 메디케어세 1.45%는 급여 전체에 붙고 $200,000을 넘는 부분에는 0.9%가 더 붙습니다.</li>
+      <li>주 소득세는 각 주의 단독 신고 공제와 세율로 계산합니다. 2027년 값은 <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf" target="_blank" rel="noopener">캘리포니아</a>, <a href="https://www.nysenate.gov/legislation/laws/TAX/601" target="_blank" rel="noopener">뉴욕</a>, <a href="https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open" target="_blank" rel="noopener">노스캐롤라이나</a>, 버지니아, 일리노이의 공식 자료에서 가져왔습니다.</li>
+      <li>조지아와 매사추세츠는 2026년 12월 29일에 확인했을 때 2027년 확정 숫자가 없어 2026년 기준을 그대로 썼습니다. 뉴저지는 세율이 바뀐다는 발표가 없었습니다.</li>
+      <li>캘리포니아 세율은 주 정부의 원천징수표에서 거꾸로 계산한 값이라 급여에서 실제로 떼는 금액은 이보다 조금 많습니다.</li>
     </ul>
-    <h3>계산 예시</h3>
-    <p>연봉 $100,000, 주 소득세가 없는 주라면: 과세 소득은 100,000 − 16,100 = 83,900이고, 연방 소득세는 12,400 × 10% + (50,400 − 12,400) × 12% + (83,900 − 50,400) × 22% = 1,240 + 4,560 + 7,370 = <strong>$13,170</strong>입니다. FICA는 100,000 × 6.2% + 100,000 × 1.45% = <strong>$7,650</strong>입니다. 실수령액은 연 <strong>$79,180</strong>, 월 약 <strong>$6,598</strong>입니다.</p>
+    <h3>2027년 계산 예시</h3>
+    <p>주 소득세가 없는 주에서 연봉 $100,000을 받는 경우입니다. 세금을 매기는 소득은 100,000 − 16,600 = 83,400입니다. 연방 소득세는 12,800 × 10% + 39,225 × 12% + 31,375 × 22% = 1,280 + 4,707 + 6,902.50으로 약 <strong>$12,890</strong>입니다. 사회보장세와 메디케어세는 6,200 + 1,450 = <strong>$7,650</strong>입니다. 남는 돈은 1년에 약 <strong>$79,460</strong>, 한 달에 약 <strong>$6,622</strong>입니다. 2026년에는 1년에 $79,180이었습니다.</p>
     <h3>반영하지 않는 것</h3>
     <ul>
-      <li>401(k), 건강보험료 등 급여에서 빠지는 공제와 세액공제(자녀 공제 등)</li>
-      <li>부부 합산 신고, 세대주 신고 등 다른 신고 유형, 시·카운티 단위 세금(뉴욕시 등)</li>
-      <li>캘리포니아 SDI(2026년 1.3%)처럼 급여에서 따로 빠지는 주 보험료</li>
-      <li>자영업자(Self-employed)의 세금 구조</li>
+      <li>401(k), 건강보험료 같은 급여 공제와 세액공제</li>
+      <li>부부 합산이나 세대주 신고 뉴욕시 같은 시·카운티 세금</li>
+      <li>캘리포니아 SDI처럼 급여에서 따로 빠지는 주 보험료</li>
+      <li>자영업자의 세금</li>
     </ul>
-    <p>실제 세금은 개인 상황에 따라 달라집니다. 정확한 금액은 IRS 안내나 세무 전문가를 통해 확인하세요.</p>
+    <p>정확한 금액은 IRS 안내를 보거나 세무 전문가에게 확인하세요.</p>
     <h3 class="related-guides">관련 가이드</h3>
     <ul>
       <li><a href="../guides/us-federal-tax-brackets-2026">미국 연방 소득세 구간 읽는 법</a></li>
@@ -394,12 +400,19 @@
       return tax;
     }
 
-    // 주 소득세(단독 신고, 급여 소득만, 2026년). 확인일 2026-12-28.
-    const STATE_TAX = {
+    // 연방(단독 신고·표준공제). 2026: IRS Rev. Proc. 2025-32 / 2027: IRS Rev. Proc. 2026-35.
+    // ssCap: 사회보장세 소득 상한(SSA 발표)
+    const FEDERAL = {
+      2026: { deduction: 16100, ssCap: 184500, brackets: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]] },
+      2027: { deduction: 16600, ssCap: 192300, brackets: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]] }
+    };
+
+    // 주 소득세(단독 신고, 급여 소득만). 확인일 2026-12-29.
+    const STATE_2026 = {
       // EDD 2026 원천징수표(26methb) Table 3~5. 원천징수 세율은 세율보다 10% 높게 잡혀 있어 1.1로 나눈 값. 공제 5,706, 세액공제 168.30/1.1
       CA: { deduction: 5706, credit: 153, brackets: [[11079, 0.01], [26264, 0.02], [41452, 0.04], [57542, 0.06], [72724, 0.08], [371479, 0.093], [445771, 0.103], [742953, 0.113], [1000000, 0.123], [Infinity, 0.133]] },
-      // Tax Law §601(c)(1)(vii), IT-2105-I (2026). recapture: 고소득자는 낮은 구간 혜택이 줄어든다(Tax computation worksheet 7~11)
-      NY: { deduction: 8000, brackets: [[8500, 0.039], [11700, 0.044], [13900, 0.0515], [80650, 0.054], [215400, 0.059], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: nyRecapture },
+      // Tax Law §601(c)(1)(vii), (d-5)(3). recapture: 고소득자는 낮은 구간 혜택이 줄어든다. [구간 상한, 기준 소득, 기본액, 추가액]
+      NY: { deduction: 8000, brackets: [[8500, 0.039], [11700, 0.044], [13900, 0.0515], [80650, 0.054], [215400, 0.059], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: { rate: 0.059, steps: [[1077550, 215400, 567, 2047], [5000000, 1077550, 2614, 30172], [25000000, 5000000, 32786, 32500]] } },
       // 2026 IL-700-T: 인적공제 2,925 (소득 250,000 초과면 없음)
       IL: { deduction: 2925, deductionLimit: 250000, brackets: [[Infinity, 0.0495]] },
       // 2026 Employer's Tax Guide(HB 463)
@@ -410,55 +423,77 @@
       MA: { deduction: 4400, brackets: [[1107750, 0.05], [Infinity, 0.09]] },
       // Code of Virginia §58.1-320, 표준공제 8,750 + 인적공제 930
       VA: { deduction: 9680, brackets: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]] },
-      // NCDOR: 2025년 이후 3.99%, 표준공제 12,750
+      // NCDOR: 3.99%, 표준공제 12,750
       NC: { deduction: 12750, brackets: [[Infinity, 0.0399]] }
     };
+    const STATE_TAX = {
+      2026: STATE_2026,
+      2027: {
+        // EDD 2027 원천징수표(27methb) Table 3~5, 위와 같은 방법. 공제 5,900, 세액공제 173.80/1.1
+        CA: { deduction: 5900, credit: 158, brackets: [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [1000000, 0.123], [Infinity, 0.133]] },
+        // Tax Law §601(c)(1)(viii), (d-6)(3)
+        NY: { deduction: 8000, brackets: [[8500, 0.038], [11700, 0.043], [13900, 0.0505], [80650, 0.053], [215400, 0.058], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: { rate: 0.058, steps: [[1077550, 215400, 568, 2261], [5000000, 1077550, 2829, 30172], [25000000, 5000000, 33001, 32500]] } },
+        // 2027 IL-700-T: 인적공제 3,025
+        IL: { deduction: 3025, deductionLimit: 250000, brackets: [[Infinity, 0.0495]] },
+        // 조지아·매사추세츠는 2027년 확정표가 아직 없어 2026년 값(확인되면 바꿀 것), 뉴저지는 바뀐 세율 발표 없음
+        GA: STATE_2026.GA,
+        NJ: STATE_2026.NJ,
+        MA: STATE_2026.MA,
+        // 2027 원천징수표: 표준공제 9,200 + 인적공제 930
+        VA: { deduction: 10130, brackets: STATE_2026.VA.brackets },
+        // NC-30(2027): 3.49%, 표준공제 12,750
+        NC: { deduction: 12750, brackets: [[Infinity, 0.0349]] }
+      }
+    };
 
-    function nyRecapture(gross, taxable, tax) {
+    function nyTax(gross, taxable, tax, r) {
       const phase = (start) => Math.min(1, Math.max(0, gross - start) / 50000);
       if (gross <= 107650) return tax;
       if (gross > 25000000) return taxable * 0.109;
-      if (taxable <= 215400) return tax + (taxable * 0.059 - tax) * phase(107650);
-      if (taxable <= 1077550) return tax + 567 + 2047 * phase(215400);
-      if (taxable <= 5000000) return tax + 2614 + 30172 * phase(1077550);
-      return tax + 32786 + 32500 * phase(5000000);
+      if (taxable <= 215400) return tax + (taxable * r.rate - tax) * phase(107650);
+      const [, start, base, extra] = r.steps.find((s) => taxable <= s[0]);
+      return tax + base + extra * phase(start);
     }
 
-    function stateIncomeTax(code, gross) {
-      const s = STATE_TAX[code];
+    function stateIncomeTax(year, code, gross) {
+      const s = STATE_TAX[year][code];
       if (!s) return 0;
       const deduction = s.deductionLimit && gross > s.deductionLimit ? 0 : s.deduction;
       const taxable = Math.max(0, gross - deduction);
       let tax = bracketTax(taxable, s.brackets);
-      if (s.recapture) tax = s.recapture(gross, taxable, tax);
+      if (s.recapture) tax = nyTax(gross, taxable, tax, s.recapture);
       return Math.max(0, tax - (s.credit || 0));
     }
 
+    function paycheck(year, code, gross) {
+      const f = FEDERAL[year];
+      const fed = Math.round(bracketTax(Math.max(0, gross - f.deduction), f.brackets));
+      // FICA: 사회보장 6.2%(상한까지) + 메디케어 1.45% + $200,000 초과분 추가 메디케어 0.9%
+      const fica = Math.round(Math.min(gross, f.ssCap) * 0.062 + gross * 0.0145 + Math.max(0, gross - 200000) * 0.009);
+      const state = Math.round(stateIncomeTax(year, code, gross));
+      const annual = Math.max(0, gross - fed - fica - state);
+      return { fed, fica, state, annual, monthly: Math.round(annual / 12) };
+    }
+
+    const TEXT = {"more": "2026년보다 1년에 # 더 받습니다", "less": "2026년보다 1년에 # 덜 받습니다", "same": "2026년과 같습니다", "GA": "조지아는 2027년 원천징수 안내를 아직 내지 않아 2027년도 2026년 주 세금 기준으로 계산합니다.", "MA": "4% 추가 세금이 붙는 2027년 소득 기준이 확정되지 않아 2026년 기준으로 계산합니다.", "NJ": "뉴저지는 2027년에 바뀌는 세율 발표가 없어 두 해를 같은 세율로 계산합니다."};
+    const usd = (n) => '$' + n.toLocaleString('en-US');
+
     function calcTax() {
-      const gross = parseFloat(document.getElementById('grossSalary').value) || 0;
-      const stateCode = document.getElementById('stateSelect').value;
-
-      // 2026 연방 소득세(단독 신고·표준공제) — IRS Rev. Proc. 2025-32 기준.
-      const STD_DEDUCTION = 16100;
-      const BRACKETS = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]];
-      const taxable = Math.max(0, gross - STD_DEDUCTION);
-      const fedTax = bracketTax(taxable, BRACKETS);
-      const fed = Math.round(fedTax);
-      // FICA: 사회보장 6.2%(2026년 소득 상한 $184,500) + 메디케어 1.45% + 고소득 추가 메디케어 0.9%($200,000 초과분)
-      const ss = Math.min(gross, 184500) * 0.062;
-      const medicare = gross * 0.0145 + Math.max(0, gross - 200000) * 0.009;
-      const fica = Math.round(ss + medicare);
-      const state = Math.round(stateIncomeTax(stateCode, gross));
-
-      const totalDeductions = fed + fica + state;
-      const annualNet = Math.max(0, gross - totalDeductions);
-      const monthlyNet = Math.round(annualNet / 12);
-
-      document.getElementById('monthlyNet').textContent = '$' + monthlyNet.toLocaleString('en-US');
-      document.getElementById('annualNet').textContent = '$' + annualNet.toLocaleString('en-US');
-      document.getElementById('fedTax').textContent = '-$' + fed.toLocaleString('en-US');
-      document.getElementById('ficaTax').textContent = '-$' + fica.toLocaleString('en-US');
-      document.getElementById('stateTax').textContent = state > 0 ? ('-$' + state.toLocaleString('en-US')) : (STATE_TAX[stateCode] ? '$0' : '$0 (면제)');
+      const gross = Math.max(0, parseFloat(document.getElementById('grossSalary').value) || 0);
+      const code = document.getElementById('stateSelect').value;
+      const a = paycheck(2026, code, gross), b = paycheck(2027, code, gross);
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      for (const k of ['monthly', 'annual', 'fed', 'fica', 'state']) {
+        const d = b[k] - a[k];
+        set(k + '26', usd(a[k]));
+        set(k + '27', usd(b[k]));
+        set(k + 'D', (d > 0 ? '+' : d < 0 ? '-' : '') + usd(Math.abs(d)));
+      }
+      const d = b.annual - a.annual;
+      set('heroNet', usd(b.monthly));
+      set('heroMore', (d > 0 ? TEXT.more : d < 0 ? TEXT.less : TEXT.same).replace('#', usd(Math.abs(d))));
+      document.getElementById('heroMore').classList.toggle('less', d < 0);
+      set('stateNote', TEXT[code] || '');
     }
 
     calcTax();

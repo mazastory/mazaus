@@ -12,9 +12,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>US Paycheck &amp; State Salary Take-Home Tax Calculator (2026) | MAZA US Tools</title>
-  <meta name="description" content="Calculate net take-home salary after Federal Income Tax, FICA (Social Security &amp; Medicare), and state income tax in 16 US states. Free browser tool.">
-  <meta name="keywords" content="US paycheck calculator, salary take-home pay, federal tax calculator, California paycheck tax, Texas salary no tax, FICA tax deduction">
+  <title>2027 Paycheck Calculator: How Much Will Your Take-Home Pay Change? | MAZA US Tools</title>
+  <meta name="description" content="Enter your salary to see your 2027 take-home pay next to 2026. Uses the 2027 IRS brackets, the $192,300 Social Security wage base, and state income tax for 16 states.">
+  <meta name="keywords" content="2027 paycheck calculator, 2027 take-home pay, 2027 vs 2026 paycheck, federal tax brackets 2027, state income tax 2027, Social Security wage base 2027">
 
   <!-- Hreflang -->
   <link rel="canonical" href="https://mazaus.com/en/tools/us-paycheck">
@@ -24,8 +24,8 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MAZA US Tools">
-  <meta property="og:title" content="US Paycheck &amp; State Salary Tax Calculator | MAZA US">
-  <meta property="og:description" content="Estimate take-home pay in 16 US states after federal, FICA, and state tax deductions.">
+  <meta property="og:title" content="2027 Paycheck Calculator: How Much Will Your Take-Home Pay Change?">
+  <meta property="og:description" content="Same salary, new tax year. Compare 2027 and 2026 take-home pay in 16 states.">
   <meta property="og:url" content="https://mazaus.com/en/tools/us-paycheck">
   <meta property="og:locale" content="en_US">
 
@@ -51,6 +51,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {"@type": "Question", "name": "Will my take-home pay go up in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With the same salary, most single filers take home a little more in 2027 because the standard deduction and tax brackets went up. On $100,000 in a state with no income tax, the increase is about $280 a year. Pay between about $190,400 and $219,400 can go down slightly because Social Security tax now applies up to $192,300."}},
       {
         "@type": "Question",
         "name": "Which US states have no individual state income tax?",
@@ -122,15 +123,28 @@
     .res-label { font-size: 13px; font-weight: 700; color: #6ee7b7; margin-bottom: 6px; }
     .res-amount { font-family: 'Montserrat', sans-serif; font-size: 44px; font-weight: 900; color: #fff; }
 
-    .bd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    .bd-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; text-align: center; }
-    .bd-card .t { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
-    .bd-card .v { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; color: #f87171; }
+    h1, .res-more { word-break: keep-all; }
+    .result-hero { padding: 24px 16px; }
+    .res-more { font-size: 15px; font-weight: 700; color: #6ee7b7; margin-top: 4px; }
+    .res-more.less { color: #fca5a5; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .cmp th, .cmp td { padding: 11px 8px; text-align: right; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); font-weight: 500; }
+    .cmp th:first-child { text-align: left; padding-left: 0; }
+    .cmp th:last-child, .cmp td:last-child { padding-right: 0; }
+    .cmp thead th { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .cmp td:nth-child(3) { color: #fff; font-weight: 700; }
+    .state-note { min-height: 1.6em; margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #fde68a; }
 
     @media (max-width: 680px) {
       .form-grid-2 { grid-template-columns: 1fr; }
-      .bd-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 480px) {
+      .page-wrap { padding: 24px 14px 48px; }
+      .card-box { padding: 24px 16px; }
+      .cmp { font-size: 13px; }
+      .cmp th, .cmp td { padding: 10px 4px; }
+    }
+    @media (max-width: 359px) { .cmp { font-size: 11.5px; } .cmp thead th { font-size: 12px; } }
   </style>
 </head>
 <body>
@@ -189,10 +203,10 @@
   <main class="page-wrap">
     <div class="card-box">
       <h1 style="font-family:'Montserrat', sans-serif; font-size:28px; font-weight:900; margin-bottom:8px;">
-        US Paycheck &amp; Take-Home Salary Calculator
+        2027 Paycheck Calculator: How Much Will Your Take-Home Pay Change?
       </h1>
       <p style="font-size:14px; color:var(--text-secondary); margin-bottom:28px;">
-        Calculate your real take-home paycheck in 16 states. Accounts for 2026 progressive Federal Income Tax brackets, FICA (7.65%), and state income tax deductions.
+        Same salary, new tax numbers. Enter your pay to see 2027 next to 2026.
       </p>
 
       <div class="form-grid-2">
@@ -215,38 +229,35 @@
             </optgroup>
             <optgroup label="States with Income Tax (deductions and brackets applied)">
               <option value="CA">California (1%–13.3% brackets)</option>
-              <option value="NY">New York (3.9%–10.9% brackets)</option>
+              <option value="NY">New York (3.8%–10.9% brackets)</option>
               <option value="IL">Illinois (4.95% flat)</option>
               <option value="GA">Georgia (4.99% flat)</option>
               <option value="NJ">New Jersey (1.4%–10.75% brackets)</option>
               <option value="MA">Massachusetts (5%, +4% on high income)</option>
               <option value="VA">Virginia (2%–5.75% brackets)</option>
-              <option value="NC">North Carolina (3.99% flat)</option>
+              <option value="NC">North Carolina (3.49% flat, was 3.99%)</option>
             </optgroup>
           </select>
         </div>
       </div>
 
-      <div class="result-hero">
-        <div class="res-label">Monthly Estimated Take-Home Pay (Net Cash)</div>
-        <div class="res-amount" id="monthlyNet">$6,598</div>
-        <div style="font-size:13px; color:var(--text-tertiary); margin-top:6px;">Annual Net Pay: <strong id="annualNet" style="color:#fff;">$79,180</strong></div>
+      <div class="result-hero" aria-live="polite">
+        <div class="res-label">2027 take-home pay per month</div>
+        <div class="res-amount" id="heroNet">$6,622</div>
+        <div class="res-more" id="heroMore">$280 more a year than 2026</div>
       </div>
 
-      <div class="bd-grid">
-        <div class="bd-card">
-          <div class="t">Federal Income Tax</div>
-          <div class="v" id="fedTax">-$13,170</div>
-        </div>
-        <div class="bd-card">
-          <div class="t">FICA Tax (SS &amp; Medicare 7.65%)</div>
-          <div class="v" id="ficaTax">-$7,650</div>
-        </div>
-        <div class="bd-card">
-          <div class="t">State Income Tax</div>
-          <div class="v" id="stateTax">$0</div>
-        </div>
-      </div>
+      <table class="cmp" aria-label="2026 and 2027 pay compared">
+        <thead><tr><th></th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Take-home, monthly</th><td id="monthly26">$6,598</td><td id="monthly27">$6,622</td><td id="monthlyD">+$24</td></tr>
+          <tr><th scope="row">Take-home, yearly</th><td id="annual26">$79,180</td><td id="annual27">$79,460</td><td id="annualD">+$280</td></tr>
+          <tr><th scope="row">Federal income tax</th><td id="fed26">$13,170</td><td id="fed27">$12,890</td><td id="fedD">-$280</td></tr>
+          <tr><th scope="row">Social Security and Medicare</th><td id="fica26">$7,650</td><td id="fica27">$7,650</td><td id="ficaD">$0</td></tr>
+          <tr><th scope="row">State income tax</th><td id="state26">$0</td><td id="state27">$0</td><td id="stateD">$0</td></tr>
+        </tbody>
+      </table>
+      <p class="state-note" id="stateNote"></p>
     </div>
 
     <!-- 1500+ Words Guide for AdSense Approval -->
@@ -257,56 +268,56 @@
     </div>
 
     <article class="card-box" style="background:rgba(255,255,255,0.02); line-height:1.8;">
-      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">
-        <i data-lucide="book-open" style="width:20px;height:20px;color:#3b82f6;"></i>
-        Understanding US Paycheck Withholding and State Tax Burdens (2026)
-      </h2>
+      <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:16px;">What changes in your paycheck in 2027</h2>
       <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
-        Your gross salary rarely matches the net deposit in your checking account. United States payroll withholding is divided into three distinct layers: Federal Income Tax, Federal Insurance Contributions Act (FICA), and State &amp; Local taxes.
+        If your salary stays the same, you will probably take home a little more. At $100,000 in a state with no income tax, it comes to about $280 for the year. Three numbers explain most of the difference.
       </p>
 
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">1. 2026 Federal Tax Brackets and Standard Deduction</h3>
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">1. More of your pay is tax-free</h3>
       <p style="font-size:14px; color:var(--text-secondary);">
-        The US uses a progressive tax bracket system (10%, 12%, 22%, 24%, 32%, 35%, 37%). For a single filer with a $100,000 salary, your effective federal tax rate is about 13.2% after the 2026 standard deduction of $16,100.
+        The standard deduction for a single filer goes from $16,100 to $16,600. The seven federal rates stay the same, but each bracket now starts at a higher income, so slightly more of your pay is taxed at the lower rates.
       </p>
 
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">2. Mandatory FICA Deductions (7.65%)</h3>
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">2. Social Security tax reaches higher pay</h3>
       <p style="font-size:14px; color:var(--text-secondary);">
-        Every employee must contribute to Social Security and Medicare:
+        You pay 6.2% for Social Security on wages up to a yearly limit. That limit rises from $184,500 to $192,300, which can add up to $484 in tax. In a state with no income tax, a single filer earning between about $190,400 and $219,400 takes home less in 2027 than in 2026. At $200,000 the drop is $125.
       </p>
+
+      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">3. Some states changed their numbers too</h3>
       <ul style="padding-left:20px; font-size:14px; color:var(--text-secondary);">
-        <li><strong>Social Security:</strong> 6.2% on income up to the statutory annual wage limit.</li>
-        <li><strong>Medicare:</strong> 1.45% on all earnings with no cap (an additional 0.9% surtax applies to high earners).</li>
-        <li><strong>Combined:</strong> A fixed 7.65% mandatory payroll deduction.</li>
+        <li><strong>North Carolina</strong> cuts its flat rate from 3.99% to 3.49%. On $100,000 that is $436 less state tax.</li>
+        <li><strong>New York</strong> lowers its first five rates by 0.1 point each. On $100,000 that is $92 less.</li>
+        <li><strong>California</strong> moves its brackets up. On $100,000 that is $144 less.</li>
+        <li><strong>Virginia</strong> raises its standard deduction to $9,200, and <strong>Illinois</strong> raises its exemption to $3,025.</li>
       </ul>
-
-      <h3 style="font-size:16px; color:#93c5fd; margin:24px 0 8px;">3. The Financial Impact of State Relocation</h3>
-      <p style="font-size:14px; color:var(--text-secondary);">
-        Living in a state with zero income tax (like Texas or Florida) saves a single filer earning $150,000 about $9,700 a year in state income tax compared with California, and about $8,300 compared with New York. New York City residents also pay a city income tax of about $5,400 at that salary, which this calculator does not include.
+      <p style="font-size:14px; color:var(--text-secondary); margin-top:12px;">
+        Where you live still matters more than the new year does. On a $150,000 salary in 2027, a single filer pays about $9,560 in California income tax and $8,150 in New York, and nothing in Texas or Florida.
       </p>
     </article>
   </main>
-  <section class="explainer" aria-label="US paycheck estimate explained">
-    <h2>How the US take-home estimate works</h2>
-    <p>This calculator estimates take-home pay by subtracting federal income tax, FICA (Social Security and Medicare), and state income tax from your salary. It is a <strong>simplified estimate</strong>, not an exact payroll withholding figure.</p>
-    <h3>Assumptions</h3>
+  <section class="explainer" aria-label="How the paycheck estimate works">
+    <h2>How the estimate works</h2>
+    <p>The calculator subtracts federal income tax, Social Security and Medicare tax, and state income tax from your yearly salary. It is a <strong>simplified estimate</strong>, so your real paycheck will differ somewhat.</p>
+    <h3>Numbers used</h3>
     <ul>
-      <li>Filing status is <strong>Single</strong> with only the 2026 standard deduction of <strong>$16,100</strong>.</li>
-      <li>Federal tax uses the 2026 brackets applied to taxable income: 10% up to $12,400; 12% up to $50,400; 22% up to $105,700; 24% up to $201,775; 32% up to $256,225; 35% up to $640,600; 37% above. Source: IRS Rev. Proc. 2025-32.</li>
-      <li>FICA is 6.2% Social Security on wages up to the 2026 base of $184,500, plus 1.45% Medicare, plus an additional 0.9% Medicare on wages above $200,000.</li>
-      <li>State tax subtracts each state's <strong>single-filer deduction, then applies its brackets</strong>. On a $100,000 salary that is about $5,055 in California, $4,860 in New York, and $4,180 in New Jersey.</li>
-      <li>California rates are worked back from the EDD 2026 withholding schedules, so the amount actually withheld from your paycheck will be slightly higher.</li>
+      <li>You file as <strong>single</strong> and take only the standard deduction: $16,100 in 2026 and <strong>$16,600</strong> in 2027.</li>
+      <li>2027 federal brackets, applied after the deduction: 10% up to $12,800; 12% up to $52,025; 22% up to $109,125; 24% up to $208,325; 32% up to $264,550; 35% up to $661,375; 37% above that. Source: <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2026-35</a>.</li>
+      <li>2026 federal brackets: 10% up to $12,400; 12% up to $50,400; 22% up to $105,700; 24% up to $201,775; 32% up to $256,225; 35% up to $640,600; 37% above that. Source: IRS Rev. Proc. 2025-32.</li>
+      <li>Social Security is 6.2% on wages up to $184,500 in 2026 and <a href="https://taxnews.ey.com/news/2026-2209-social-security-taxable-wage-base-to-increase-in-2027" target="_blank" rel="noopener">$192,300 in 2027</a>. Medicare is 1.45% on all wages, plus 0.9% on wages above $200,000.</li>
+      <li>State tax uses each state's single-filer deduction and rates. The 2027 figures come from the state tables for <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf" target="_blank" rel="noopener">California</a>, <a href="https://www.nysenate.gov/legislation/laws/TAX/601" target="_blank" rel="noopener">New York</a>, <a href="https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open" target="_blank" rel="noopener">North Carolina</a>, Virginia, and Illinois.</li>
+      <li>Georgia and Massachusetts had not published final 2027 figures when we checked on December 29, 2026, so 2027 uses their 2026 rules. New Jersey has not announced new rates.</li>
+      <li>California rates are worked back from the state's withholding tables, so the amount taken from your paycheck will be slightly higher.</li>
     </ul>
-    <h3>Worked example</h3>
-    <p>For a $100,000 salary in a state with no income tax: taxable income is 100,000 − 16,100 = 83,900. Federal tax is 12,400 × 10% + 38,000 × 12% + 33,500 × 22% = 1,240 + 4,560 + 7,370 = <strong>$13,170</strong>. FICA is 6,200 + 1,450 = <strong>$7,650</strong>. Take-home is about <strong>$79,180</strong> a year, or about <strong>$6,598</strong> a month.</p>
+    <h3>Worked example for 2027</h3>
+    <p>Take a $100,000 salary in a state with no income tax. Taxable income is 100,000 − 16,600 = 83,400. Federal tax is 12,800 × 10% + 39,225 × 12% + 31,375 × 22% = 1,280 + 4,707 + 6,902.50, or about <strong>$12,890</strong>. Social Security and Medicare come to 6,200 + 1,450 = <strong>$7,650</strong>. That leaves about <strong>$79,460</strong> a year, or <strong>$6,622</strong> a month. In 2026 it was $79,180 a year.</p>
     <h3>Not included</h3>
     <ul>
       <li>401(k) and health insurance deductions, and tax credits</li>
-      <li>Other filing statuses, city or county taxes (such as New York City)</li>
-      <li>State payroll programs such as California SDI (1.3% in 2026)</li>
+      <li>Other filing statuses, and city or county taxes such as New York City's</li>
+      <li>State payroll programs such as California SDI</li>
       <li>Self-employment tax</li>
     </ul>
-    <p>Your actual tax depends on your situation. Check IRS guidance or a tax professional for exact figures.</p>
+    <p>For exact figures, check IRS guidance or ask a tax professional.</p>
     <h3 class="related-guides">Related guides</h3>
     <ul>
       <li><a href="../guides/us-federal-tax-brackets-2026">How to read US federal income tax brackets</a></li>
@@ -389,12 +400,19 @@
       return tax;
     }
 
-    // 주 소득세(단독 신고, 급여 소득만, 2026년). 확인일 2026-12-28.
-    const STATE_TAX = {
+    // 연방(단독 신고·표준공제). 2026: IRS Rev. Proc. 2025-32 / 2027: IRS Rev. Proc. 2026-35.
+    // ssCap: 사회보장세 소득 상한(SSA 발표)
+    const FEDERAL = {
+      2026: { deduction: 16100, ssCap: 184500, brackets: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]] },
+      2027: { deduction: 16600, ssCap: 192300, brackets: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]] }
+    };
+
+    // 주 소득세(단독 신고, 급여 소득만). 확인일 2026-12-29.
+    const STATE_2026 = {
       // EDD 2026 원천징수표(26methb) Table 3~5. 원천징수 세율은 세율보다 10% 높게 잡혀 있어 1.1로 나눈 값. 공제 5,706, 세액공제 168.30/1.1
       CA: { deduction: 5706, credit: 153, brackets: [[11079, 0.01], [26264, 0.02], [41452, 0.04], [57542, 0.06], [72724, 0.08], [371479, 0.093], [445771, 0.103], [742953, 0.113], [1000000, 0.123], [Infinity, 0.133]] },
-      // Tax Law §601(c)(1)(vii), IT-2105-I (2026). recapture: 고소득자는 낮은 구간 혜택이 줄어든다(Tax computation worksheet 7~11)
-      NY: { deduction: 8000, brackets: [[8500, 0.039], [11700, 0.044], [13900, 0.0515], [80650, 0.054], [215400, 0.059], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: nyRecapture },
+      // Tax Law §601(c)(1)(vii), (d-5)(3). recapture: 고소득자는 낮은 구간 혜택이 줄어든다. [구간 상한, 기준 소득, 기본액, 추가액]
+      NY: { deduction: 8000, brackets: [[8500, 0.039], [11700, 0.044], [13900, 0.0515], [80650, 0.054], [215400, 0.059], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: { rate: 0.059, steps: [[1077550, 215400, 567, 2047], [5000000, 1077550, 2614, 30172], [25000000, 5000000, 32786, 32500]] } },
       // 2026 IL-700-T: 인적공제 2,925 (소득 250,000 초과면 없음)
       IL: { deduction: 2925, deductionLimit: 250000, brackets: [[Infinity, 0.0495]] },
       // 2026 Employer's Tax Guide(HB 463)
@@ -405,55 +423,77 @@
       MA: { deduction: 4400, brackets: [[1107750, 0.05], [Infinity, 0.09]] },
       // Code of Virginia §58.1-320, 표준공제 8,750 + 인적공제 930
       VA: { deduction: 9680, brackets: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]] },
-      // NCDOR: 2025년 이후 3.99%, 표준공제 12,750
+      // NCDOR: 3.99%, 표준공제 12,750
       NC: { deduction: 12750, brackets: [[Infinity, 0.0399]] }
     };
+    const STATE_TAX = {
+      2026: STATE_2026,
+      2027: {
+        // EDD 2027 원천징수표(27methb) Table 3~5, 위와 같은 방법. 공제 5,900, 세액공제 173.80/1.1
+        CA: { deduction: 5900, credit: 158, brackets: [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [1000000, 0.123], [Infinity, 0.133]] },
+        // Tax Law §601(c)(1)(viii), (d-6)(3)
+        NY: { deduction: 8000, brackets: [[8500, 0.038], [11700, 0.043], [13900, 0.0505], [80650, 0.053], [215400, 0.058], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]], recapture: { rate: 0.058, steps: [[1077550, 215400, 568, 2261], [5000000, 1077550, 2829, 30172], [25000000, 5000000, 33001, 32500]] } },
+        // 2027 IL-700-T: 인적공제 3,025
+        IL: { deduction: 3025, deductionLimit: 250000, brackets: [[Infinity, 0.0495]] },
+        // 조지아·매사추세츠는 2027년 확정표가 아직 없어 2026년 값(확인되면 바꿀 것), 뉴저지는 바뀐 세율 발표 없음
+        GA: STATE_2026.GA,
+        NJ: STATE_2026.NJ,
+        MA: STATE_2026.MA,
+        // 2027 원천징수표: 표준공제 9,200 + 인적공제 930
+        VA: { deduction: 10130, brackets: STATE_2026.VA.brackets },
+        // NC-30(2027): 3.49%, 표준공제 12,750
+        NC: { deduction: 12750, brackets: [[Infinity, 0.0349]] }
+      }
+    };
 
-    function nyRecapture(gross, taxable, tax) {
+    function nyTax(gross, taxable, tax, r) {
       const phase = (start) => Math.min(1, Math.max(0, gross - start) / 50000);
       if (gross <= 107650) return tax;
       if (gross > 25000000) return taxable * 0.109;
-      if (taxable <= 215400) return tax + (taxable * 0.059 - tax) * phase(107650);
-      if (taxable <= 1077550) return tax + 567 + 2047 * phase(215400);
-      if (taxable <= 5000000) return tax + 2614 + 30172 * phase(1077550);
-      return tax + 32786 + 32500 * phase(5000000);
+      if (taxable <= 215400) return tax + (taxable * r.rate - tax) * phase(107650);
+      const [, start, base, extra] = r.steps.find((s) => taxable <= s[0]);
+      return tax + base + extra * phase(start);
     }
 
-    function stateIncomeTax(code, gross) {
-      const s = STATE_TAX[code];
+    function stateIncomeTax(year, code, gross) {
+      const s = STATE_TAX[year][code];
       if (!s) return 0;
       const deduction = s.deductionLimit && gross > s.deductionLimit ? 0 : s.deduction;
       const taxable = Math.max(0, gross - deduction);
       let tax = bracketTax(taxable, s.brackets);
-      if (s.recapture) tax = s.recapture(gross, taxable, tax);
+      if (s.recapture) tax = nyTax(gross, taxable, tax, s.recapture);
       return Math.max(0, tax - (s.credit || 0));
     }
 
+    function paycheck(year, code, gross) {
+      const f = FEDERAL[year];
+      const fed = Math.round(bracketTax(Math.max(0, gross - f.deduction), f.brackets));
+      // FICA: 사회보장 6.2%(상한까지) + 메디케어 1.45% + $200,000 초과분 추가 메디케어 0.9%
+      const fica = Math.round(Math.min(gross, f.ssCap) * 0.062 + gross * 0.0145 + Math.max(0, gross - 200000) * 0.009);
+      const state = Math.round(stateIncomeTax(year, code, gross));
+      const annual = Math.max(0, gross - fed - fica - state);
+      return { fed, fica, state, annual, monthly: Math.round(annual / 12) };
+    }
+
+    const TEXT = {"more": "# more a year than 2026", "less": "# less a year than 2026", "same": "The same as 2026", "GA": "Georgia has not posted its 2027 withholding guide yet, so 2027 uses the 2026 state rules.", "MA": "The 2027 income level for the extra 4% tax is not final, so 2027 uses the 2026 level.", "NJ": "New Jersey has not announced new 2027 rates, so both years use the same rates."};
+    const usd = (n) => '$' + n.toLocaleString('en-US');
+
     function calcTax() {
-      const gross = parseFloat(document.getElementById('grossSalary').value) || 0;
-      const stateCode = document.getElementById('stateSelect').value;
-
-      // 2026 연방 소득세(단독 신고·표준공제) — IRS Rev. Proc. 2025-32 기준.
-      const STD_DEDUCTION = 16100;
-      const BRACKETS = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]];
-      const taxable = Math.max(0, gross - STD_DEDUCTION);
-      const fedTax = bracketTax(taxable, BRACKETS);
-      const fed = Math.round(fedTax);
-      // FICA: 사회보장 6.2%(2026년 소득 상한 $184,500) + 메디케어 1.45% + 고소득 추가 메디케어 0.9%($200,000 초과분)
-      const ss = Math.min(gross, 184500) * 0.062;
-      const medicare = gross * 0.0145 + Math.max(0, gross - 200000) * 0.009;
-      const fica = Math.round(ss + medicare);
-      const state = Math.round(stateIncomeTax(stateCode, gross));
-
-      const totalDeductions = fed + fica + state;
-      const annualNet = Math.max(0, gross - totalDeductions);
-      const monthlyNet = Math.round(annualNet / 12);
-
-      document.getElementById('monthlyNet').textContent = '$' + monthlyNet.toLocaleString('en-US');
-      document.getElementById('annualNet').textContent = '$' + annualNet.toLocaleString('en-US');
-      document.getElementById('fedTax').textContent = '-$' + fed.toLocaleString('en-US');
-      document.getElementById('ficaTax').textContent = '-$' + fica.toLocaleString('en-US');
-      document.getElementById('stateTax').textContent = state > 0 ? ('-$' + state.toLocaleString('en-US')) : (STATE_TAX[stateCode] ? '$0' : '$0 (No State Tax)');
+      const gross = Math.max(0, parseFloat(document.getElementById('grossSalary').value) || 0);
+      const code = document.getElementById('stateSelect').value;
+      const a = paycheck(2026, code, gross), b = paycheck(2027, code, gross);
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      for (const k of ['monthly', 'annual', 'fed', 'fica', 'state']) {
+        const d = b[k] - a[k];
+        set(k + '26', usd(a[k]));
+        set(k + '27', usd(b[k]));
+        set(k + 'D', (d > 0 ? '+' : d < 0 ? '-' : '') + usd(Math.abs(d)));
+      }
+      const d = b.annual - a.annual;
+      set('heroNet', usd(b.monthly));
+      set('heroMore', (d > 0 ? TEXT.more : d < 0 ? TEXT.less : TEXT.same).replace('#', usd(Math.abs(d))));
+      document.getElementById('heroMore').classList.toggle('less', d < 0);
+      set('stateNote', TEXT[code] || '');
     }
 
     calcTax();
